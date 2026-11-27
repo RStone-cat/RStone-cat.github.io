@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ria Stone · AI Product Manager</title>
+<meta name="description" content="Ria Stone, AI product manager. Case studies of GenAI products taken from discovery to production.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --paper:#F5F7F6; --sheet:#FFFFFF; --ink:#18232E; --muted:#56636E; --rule:#D9E0DD;
+  --ledger:#22684F; --ledger-soft:#E3F0EA; --check:#9A5B0C;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0F1519; --sheet:#172026; --ink:#E6ECEA; --muted:#9AA8A3; --rule:#2A363C;
+  --ledger:#5CC39A; --ledger-soft:#173329; --check:#E6A64B; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0F1519; --sheet:#172026; --ink:#E6ECEA; --muted:#9AA8A3; --rule:#2A363C;
+  --ledger:#5CC39A; --ledger-soft:#173329; --check:#E6A64B; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--body);padding-inline:16px}
+.wrap{max-width:1040px;margin:0 auto;padding-block:28px 64px;display:grid;gap:72px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.12;text-wrap:balance}
+p{margin:0}
+a{color:var(--ledger)}
+.eyebrow{font:500 .78rem/1.3 var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--ledger)}
+nav.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+nav.top .me{font:700 1.05rem/1 var(--display);color:var(--ink);text-decoration:none}
+nav.top ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;font:500 .9rem/1 var(--body)}
+nav.top ul a{color:var(--muted);text-decoration:none}
+nav.top ul a:hover{color:var(--ink)}
+.hero{display:grid;gap:20px;max-width:780px;padding-top:24px}
+.hero h1{font-size:clamp(2.2rem,5.4vw,3.6rem);font-weight:700;letter-spacing:-.015em}
+.hero .lede{font-size:1.2rem;color:var(--muted);max-width:62ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 18px;border-radius:6px;font-weight:600;text-decoration:none;border:1px solid var(--ledger)}
+.btn.primary{background:var(--ledger);color:#fff}
+:root[data-theme="dark"] .btn.primary{color:#0F1519}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.primary{color:#0F1519}}
+.btn.ghost{color:var(--ledger)}
+.sec{display:grid;gap:24px}
+.sec h2{font-size:clamp(1.5rem,2.6vw,2rem)}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;overflow:hidden;display:grid;grid-template-rows:auto 1fr;text-decoration:none;color:inherit;transition:transform .15s ease, box-shadow .15s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(24,35,46,.10)}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-bottom:1px solid var(--rule)}
+.card .body{padding:20px 22px 22px;display:grid;gap:12px;align-content:start}
+.card h3{font-size:1.3rem}
+.card .sum{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-top:1px dashed var(--rule);border-bottom:1px dashed var(--rule);padding:10px 0}
+.stats div{display:grid;gap:2px}
+.stats b{font:500 1.1rem/1.2 var(--mono);color:var(--ledger)}
+.stats span{font-size:.8rem;color:var(--muted);line-height:1.3}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font:500 .72rem/1 var(--mono);padding:6px 8px;border:1px solid var(--rule);border-radius:4px;color:var(--muted)}
+.more{font-weight:600;color:var(--ledger)}
+.soon{border:1px dashed var(--rule);border-radius:10px;display:grid;place-content:center;text-align:center;padding:32px;color:var(--muted);gap:6px}
+.soon b{font-family:var(--display);color:var(--ink);font-size:1.1rem}
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:start}
+.about .prose{display:grid;gap:14px}
+.facts{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:20px 22px;display:grid;gap:12px;margin:0;list-style:none}
+.facts li{display:grid;grid-template-columns:5rem minmax(0,1fr);gap:12px;font-size:.95rem}
+.facts b{font:500 1.05rem/1.3 var(--mono);color:var(--ledger)}
+.skills{font-size:.92rem;color:var(--muted)}
+.jobs{display:grid;gap:0;border-top:1px solid var(--rule)}
+.job{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.job .when{font:500 .85rem/1.5 var(--mono);color:var(--muted)}
+.job h3{font-size:1.05rem}
+.job p{color:var(--muted);font-size:.95rem;margin-top:4px}
+footer{border-top:1px solid var(--rule);padding-top:20px;font-size:.84rem;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:760px){
+  .wrap{gap:56px}
+  .projects,.about{grid-template-columns:minmax(0,1fr)}
+  .job{grid-template-columns:minmax(0,1fr);gap:4px}
+  nav.top ul{gap:14px}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <nav class="top" aria-label="Main">
+    <a class="me" href="index.html">Ria Stone</a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="https://www.linkedin.com/in/ria-stone-3a540118" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <p class="eyebrow">AI product manager · Vancouver area</p>
+    <h1>I turn business problems into AI products people actually use.</h1>
+    <p class="lede">I've owned GenAI products from discovery to production across five countries, and I build working prototypes myself with Claude Code. Before product, I spent 20 years running healthcare operations, so I design for how work is really done.</p>
+    <div class="cta">
+      <a class="btn primary" href="#projects">See the case studies</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/ria-stone-3a540118" target="_blank" rel="noopener">Connect on LinkedIn</a>
+    </div>
+  </header>
+
+  <section class="sec" id="projects" aria-label="Projects">
+    <div>
+      <p class="eyebrow">Case studies</p>
+      <h2>Projects</h2>
+    </div>
+    <div class="projects">
+
+      <!-- PROJECT CARD: copy this <a class="card"> block for each new project -->
+      <a class="card" href="trustee/index.html">
+        <img src="trustee/thumb.jpg" alt="Cartoon of Tina, the user, smiling beside the project's results" loading="lazy">
+        <div class="body">
+          <p class="eyebrow">AI product · Discovery to live in 10 days</p>
+          <h3>Trustee Receipt Assistant</h3>
+          <p class="sum">An AI assistant that reads a trustee's inbox, finds trust receipts and drafts ready-to-send reimbursement requests. Ran it through a full 7-stage product process, then built and shipped it with Claude Code.</p>
+          <div class="stats">
+            <div><b>11/11</b><span>receipts found</span></div>
+            <div><b>$0.79</b><span>AI cost, a year of email</span></div>
+            <div><b>~13 h</b><span>plan to live</span></div>
+          </div>
+          <div class="tags"><span class="tag">Discovery</span><span class="tag">AI evals</span><span class="tag">Responsible AI</span><span class="tag">Claude Code</span></div>
+          <span class="more">Read the case study and watch the video →</span>
+        </div>
+      </a>
+      <!-- END PROJECT CARD -->
+
+      <div class="soon">
+        <b>More case studies coming</b>
+        <span>Three more projects are in progress.</span>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="sec" id="about" aria-label="About Ria Stone">
+    <div>
+      <p class="eyebrow">About</p>
+      <h2>Ria Stone</h2>
+    </div>
+    <div class="about">
+      <div class="prose">
+        <p><b>AI product manager who turns business needs into LLM, RAG and agentic products that people adopt and trust.</b></p>
+        <p>Most recently I was Director, Products &amp; Operational Excellence in Sodexo North America's Data &amp; AI team. I owned GenAI products from discovery to production and led AI enablement for a 350-person commercial team.</p>
+        <p>Before product, I ran healthcare support operations for 20+ years, most recently a 10-site district with $50M in annual revenue and 600+ unionized staff. Senior leaders often picture a process one way while frontline staff do it another. I build trust and run discovery with the people who will use a tool, so the product meets real needs.</p>
+        <p class="skills"><b>Skills:</b> product discovery, PRDs and user stories, roadmaps, LLMs, RAG, multi-agent systems, MCP, evaluation (LLM-as-judge, ground-truth sets), responsible AI and PII redaction, AI enablement. <b>Tools:</b> Azure OpenAI, Azure AI Search, Databricks, ChatGPT Enterprise, Claude and Claude Code, Microsoft 365 Copilot, Copilot Studio.</p>
+      </div>
+      <ul class="facts" aria-label="Career highlights">
+        <li><b>5+</b><span>countries where my GenAI proposal platform ran in production, with about 150 active users and an estimated 15–30% efficiency gain each</span></li>
+        <li><b>340</b><span>sellers given a multi-agent account planning tool, delivered through MCP in ChatGPT Enterprise</span></li>
+        <li><b>90%+</b><span>extraction accuracy on long RFPs and bids, scored with LLM-as-judge against a ground-truth set</span></li>
+        <li><b>~90%</b><span>satisfaction across AI training for audiences of up to 900 people</span></li>
+        <li><b>$50M</b><span>annual revenue across the 10-site operation I ran before moving into AI</span></li>
+      </ul>
+    </div>
+    <div class="jobs" aria-label="Experience">
+      <div class="job"><span class="when">2023 – 2026</span><div><h3>Director, Products &amp; Operational Excellence, Data and AI · Sodexo North America</h3><p>Product owner for GenAI products (RAG proposal platform, multi-agent account planning, RFP and contract intelligence) and lead for AI enablement.</p></div></div>
+      <div class="job"><span class="when">2010 – 2023</span><div><h3>District Manager (Regional Director), Health Care Support Services · Sodexo</h3><p>10 sites, $50M revenue, 600+ staff. Site-by-site rollouts, new service models, a $150M winning bid and the move of 1,100+ employees to a Health Authority.</p></div></div>
+      <div class="job"><span class="when">2001 – 2010</span><div><h3>Retail and food service management · Sodexo</h3><p>Cut Health Authority supply costs by more than $1M across 27 sites. Co-founded Sodexo Canada's first social enterprise for mental health employment.</p></div></div>
+      <div class="job"><span class="when">Education</span><div><h3>BA, Political Science · Simon Fraser University</h3><p>Lean Six Sigma Yellow Belt</p></div></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Ria Stone</span>
+    <a href="https://www.linkedin.com/in/ria-stone-3a540118" target="_blank" rel="noopener">LinkedIn</a>
+  </footer>
+
+</main>
+</body>
+</html>
