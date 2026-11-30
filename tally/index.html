@@ -267,7 +267,7 @@ h1 .brand,h2 .brand{font-size:.9em}
       <h2>The calls that shaped the product</h2>
     </div>
     <ul class="evid" aria-label="Decisions I made">
-      <li><span class="n">Value</span><span>Caught a wrong assumption in the first draft, and put the value in writing and chasing the follow-up</span></li>
+      <li><span class="n">Value</span><span>Rejected the obvious hypothesis, and put the value in writing and chasing the follow-up</span></li>
       <li><span class="n">Scope</span><span>Limited automatic replies to bills of $2,500 or less, three triggers and fixed wording</span></li>
       <li><span class="n">Rules</span><span>Loosened the rules after reading the drafts, so normal charges are accepted, not questioned</span></li>
       <li><span class="n">Evals</span><span>Set every bar before any results, kept a keyword baseline beside the AI, and sized the final test to prove the 2% bar</span></li>
@@ -280,7 +280,7 @@ h1 .brand,h2 .brand{font-size:.9em}
       <p class="eyebrow">The problem</p>
       <h2>Spotting the bad line isn't the slow part</h2>
       <p>Damage invoices arrive by email as PDFs, scans or photos, in many layouts. Most lines are fair: crew hours, materials, a backhoe, paving. A few are not: an unexplained "other charges" line, crew meals, a rate that doesn't multiply out.</p>
-      <p>The first draft of the problem, written with my AI coach, assumed adjusters can't tell which lines to challenge. I caught that assumption and corrected it: a skilled adjuster sees the odd line quickly. The time goes into writing the query, chasing the reply, and doing it again across a high volume of bills, many too small to be worth chasing by hand.</p>
+      <p>The obvious hypothesis is that adjusters struggle to tell which lines to challenge. I rejected it early: a skilled adjuster sees the odd line quickly. The time goes into writing the query, chasing the reply, and doing it again across a high volume of bills, many too small to be worth chasing by hand.</p>
       <p>I picked bill review because it is high-volume desk work that follows written rules, so a narrow AI lane can save real time without taking judgment away from the adjuster. I had no access to a claims team, so I rebuilt the process from public records.</p>
     </div>
     <ul class="evid" aria-label="Evidence from discovery">
@@ -351,7 +351,7 @@ h1 .brand,h2 .brand{font-size:.9em}
       <p>Six decisions from the gates and tests, each written down with its reason.</p>
     </div>
     <div class="decisions">
-      <div class="decision"><span class="eyebrow">Strategy</span><h3>Correct the AI's framing</h3><p>The first problem statement, drafted with my AI coach, assumed adjusters need help spotting bad lines. I knew that was wrong: a skilled adjuster spots them quickly. The time goes into writing the query and chasing the reply, across too many small bills. So I built <span class="brand">TALLY</span> to do the follow-up.</p><p class="why">Result: timing the whole job showed 2:17 a bill by hand against 0:36 with the tool.</p></div>
+      <div class="decision"><span class="eyebrow">Strategy</span><h3>Reject the obvious hypothesis</h3><p>The obvious hypothesis was that adjusters need help spotting bad lines. I rejected it: a skilled adjuster spots them quickly. The time goes into writing the query and chasing the reply, across too many small bills. So I built <span class="brand">TALLY</span> to do the follow-up.</p><p class="why">Result: timing the whole job showed 2:17 a bill by hand against 0:36 with the tool.</p></div>
       <div class="decision"><span class="eyebrow">Definition</span><h3>A narrow automatic reply lane</h3><p>Only bills of $2,500 or less, only three triggers, only fixed wording, a 15-day reply window, and no law or ruling ever cited in a message.</p><p class="why">Why: small bills aren't worth an adjuster's time to chase, and a narrow lane keeps the risk of a wrong reply small and easy to see.</p></div>
       <div class="decision"><span class="eyebrow">Design</span><h3>Rule on a test failure, don't tune it away</h3><p>The first run on 39 real bills passed 93 of 96 checks. The 3 misses were automatic queries on bills with one total and no breakdown. I decided those bills should get an itemize query, with two guardrails: never on bills that show category totals, and a per-utility count on the daily list. Rerun: 96 of 96. After I loosened the rules, the checks were rescored to match, and the final re-run passed all 97.</p></div>
       <div class="decision"><span class="eyebrow">Design</span><h3>Fix the answer key when it's wrong</h3><p>Two real "other" lines marked as explained in the answer key turned out never to have been explained. I corrected the key before scoring, so the tool wasn't rewarded for agreeing with a mistake.</p></div>
