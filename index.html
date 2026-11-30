@@ -72,6 +72,16 @@ nav.top ul a:hover{color:var(--ink)}
 .tag{font:500 .72rem/1 var(--mono);padding:6px 8px;border:1px solid var(--rule);border-radius:4px;color:var(--muted)}
 .more{font-weight:600;color:var(--ledger)}
 .brand{font-family:var(--mono);font-weight:600;letter-spacing:.08em;font-size:.92em}
+.card.preview{border-style:dashed}
+.card.preview:hover{transform:none;box-shadow:none}
+.chat{aspect-ratio:16/9;background:var(--ledger-soft);border-bottom:1px solid var(--rule);padding:18px 20px;display:flex;flex-direction:column;justify-content:center;gap:8px;font-size:.84rem;line-height:1.4}
+.chat p{max-width:82%;padding:8px 12px;border-radius:12px}
+.chat .agent{background:var(--sheet);color:var(--ink);border:1px solid var(--rule);border-bottom-left-radius:3px}
+.chat .staff{align-self:flex-end;background:var(--ledger);color:#fff;border-bottom-right-radius:3px}
+:root[data-theme="dark"] .chat .staff{color:#0F1519}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .chat .staff{color:#0F1519}}
+.chat .who{font:500 .68rem/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.status{color:var(--check)}
 .soon{border:1px dashed var(--rule);border-radius:10px;display:grid;place-content:center;text-align:center;padding:32px;color:var(--muted);gap:6px}
 .soon b{font-family:var(--display);color:var(--ink);font-size:1.1rem}
 .about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:start}
@@ -159,9 +169,24 @@ footer{border-top:1px solid var(--rule);padding-top:20px;font-size:.84rem;color:
         </div>
       </a>
 
+      <div class="card preview" aria-label="Preview: Yes, if shift coverage agent, in progress">
+        <div class="chat" aria-hidden="true">
+          <span class="who">Next Tuesday's call-out</span>
+          <p class="agent">Hi Eduardo, a 7 AM shift opened up Tuesday. I know the bus gets you in at 7:05 on Tuesdays, and that's fine. Can you take it?</p>
+          <p class="staff">Yes, I'll be there.</p>
+        </div>
+        <div class="body">
+          <p class="eyebrow status">In progress · AI agent</p>
+          <h3>"Yes, if…" shift coverage agent</h3>
+          <p class="sum">Automated call-out systems ask staff to reply yes or no. When you're short-staffed, the shift often gets filled by a "yes, if…": I'll be 15 minutes late, or I need to leave early for school pickup. This agent has that conversation by text, finds a way to say yes back, and remembers recurring logistics for next time. The manager keeps the final say.</p>
+          <div class="tags"><span class="tag">Agent memory</span><span class="tag">Privacy by design</span><span class="tag">AI evals</span><span class="tag">Human in the loop</span></div>
+          <span class="more" style="color:var(--muted)">Case study coming soon</span>
+        </div>
+      </div>
+
       <div class="soon">
         <b>More case studies coming</b>
-        <span>Two more projects are in progress.</span>
+        <span>One more project is in progress.</span>
       </div>
 
     </div>
