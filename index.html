@@ -19,7 +19,7 @@
 <meta name="twitter:image" content="https://rstone-cat.github.io/og.jpg">
 <meta name="description" content="Ria Stone, AI product manager. Case studies of GenAI products taken from discovery to production.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
 :root{
   --paper:#F5F7F6; --sheet:#FFFFFF; --ink:#18232E; --muted:#56636E; --rule:#D9E0DD;
@@ -71,6 +71,7 @@ nav.top ul a:hover{color:var(--ink)}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tag{font:500 .72rem/1 var(--mono);padding:6px 8px;border:1px solid var(--rule);border-radius:4px;color:var(--muted)}
 .more{font-weight:600;color:var(--ledger)}
+.brand{font-family:var(--mono);font-weight:600;letter-spacing:.08em;font-size:.92em}
 .soon{border:1px dashed var(--rule);border-radius:10px;display:grid;place-content:center;text-align:center;padding:32px;color:var(--muted);gap:6px}
 .soon b{font-family:var(--display);color:var(--ink);font-size:1.1rem}
 .about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:start}
@@ -142,9 +143,25 @@ footer{border-top:1px solid var(--rule);padding-top:20px;font-size:.84rem;color:
       </a>
       <!-- END PROJECT CARD -->
 
+      <a class="card" href="tally/index.html">
+        <img src="tally/thumb.jpg" alt="A repair invoice with each line marked accept, question or refuse, beside the project's results" loading="lazy">
+        <div class="body">
+          <p class="eyebrow">AI proof of concept · 5 product stages</p>
+          <h3><span class="brand">TALLY</span> damage-claim invoice review</h3>
+          <p class="sum">An AI assistant that reviews utility damage-claim invoices line by line, decides what to accept, question or refuse, and writes the follow-up. Small, clear-cut bills get an automatic reply; the rest wait for an adjuster with a draft ready.</p>
+          <div class="stats">
+            <div><b>98/98</b><span>checks on real public bills</span></div>
+            <div><b>0</b><span>wrong automatic replies</span></div>
+            <div><b>~5¢</b><span>AI cost per bill</span></div>
+          </div>
+          <div class="tags"><span class="tag">Policy design</span><span class="tag">AI evals</span><span class="tag">Red teaming</span><span class="tag">Human in the loop</span></div>
+          <span class="more">Read the case study →</span>
+        </div>
+      </a>
+
       <div class="soon">
         <b>More case studies coming</b>
-        <span>Three more projects are in progress.</span>
+        <span>Two more projects are in progress.</span>
       </div>
 
     </div>

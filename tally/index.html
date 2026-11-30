@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Case study: TALLY, an AI assistant that reviews utility damage-claim invoices, decides which lines to accept, question or refuse, and writes the follow-up.">
+<title>TALLY damage-claim invoice review · Ria Stone</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ria Stone">
+<meta property="og:title" content="Case study: TALLY, AI review of damage-claim invoices · Ria Stone">
+<meta property="og:description" content="An AI assistant that reviews utility damage-claim invoices line by line and handles the follow-up. A proof of concept taken through five product stages.">
+<meta property="og:url" content="https://rstone-cat.github.io/tally/">
+<meta property="og:image" content="https://rstone-cat.github.io/tally/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TALLY case study results: 98 of 98 checks on real public bills, 0 wrong automatic replies, about 5 cents per bill">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Case study: TALLY, AI review of damage-claim invoices · Ria Stone">
+<meta name="twitter:description" content="An AI assistant that reviews utility damage-claim invoices line by line and handles the follow-up. A proof of concept taken through five product stages.">
+<meta name="twitter:image" content="https://rstone-cat.github.io/tally/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --paper:#F5F7F6; --sheet:#FFFFFF; --ink:#18232E; --muted:#56636E; --rule:#D9E0DD;
+  --ledger:#22684F; --ledger-soft:#E3F0EA; --check:#9A5B0C; --check-soft:#FBF0DC; --stop:#A8322D; --stop-soft:#FBE6E3;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0F1519; --sheet:#172026; --ink:#E6ECEA; --muted:#9AA8A3; --rule:#2A363C;
+  --ledger:#5CC39A; --ledger-soft:#173329; --check:#E6A64B; --check-soft:#33270F; --stop:#F0897E; --stop-soft:#3A201D; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0F1519; --sheet:#172026; --ink:#E6ECEA; --muted:#9AA8A3; --rule:#2A363C;
+  --ledger:#5CC39A; --ledger-soft:#173329; --check:#E6A64B; --check-soft:#33270F; --stop:#F0897E; --stop-soft:#3A201D; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:16px/1.6 var(--body);
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.wrap{max-width:1040px;margin:0 auto;padding-block:40px 64px;display:grid;gap:64px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(2rem,4.6vw,3.25rem);font-weight:700;letter-spacing:-0.01em}
+h2{font-size:clamp(1.5rem,2.6vw,2rem);font-weight:700}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0}
+.eyebrow{font:500 .78rem/1.3 var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--ledger)}
+.lede{font-size:1.15rem;color:var(--muted);max-width:60ch}
+.note{font-size:.9rem;color:var(--muted);max-width:60ch;border-left:3px solid var(--check);padding-left:12px}
+.prose{display:grid;gap:14px;max-width:68ch}
+.muted{color:var(--muted)}
+a{color:var(--ledger)}
+a:focus-visible{outline:2px solid var(--ledger);outline-offset:2px}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:48px;align-items:center}
+.hero-text{display:grid;gap:20px;min-width:0}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font:500 .8rem/1 var(--mono);padding:7px 10px;border:1px solid var(--rule);border-radius:4px;background:var(--sheet)}
+
+/* Receipt tape of key numbers */
+.tape{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:20px 22px;font-family:var(--mono);
+  position:relative;box-shadow:0 1px 0 var(--rule)}
+.tape::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:8px;
+  background:radial-gradient(circle at 6px 0,transparent 5px,var(--sheet) 5.5px) 0 0/12px 8px repeat-x}
+.tape-head{font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);border-bottom:1px dashed var(--rule);padding-bottom:10px;margin-bottom:6px}
+.row{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px dashed var(--rule);font-variant-numeric:tabular-nums}
+.row:last-child{border-bottom:0}
+.row span:first-child{font-family:var(--body);color:var(--muted);font-size:.92rem}
+.row span:last-child{font-weight:500;text-align:right;white-space:nowrap}
+.row.total span:last-child{color:var(--ledger)}
+
+/* At a glance */
+.glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.glance div{background:var(--sheet);padding:18px;display:grid;gap:6px;align-content:start;min-width:0}
+.glance b{font:500 .75rem/1.2 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+
+section{display:grid;gap:24px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+
+/* Evidence list */
+.evid{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.evid li{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:14px;align-items:baseline;padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.evid .n{font:500 1.25rem/1 var(--mono);color:var(--ledger);font-variant-numeric:tabular-nums}
+
+/* Stage track */
+.stages{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;list-style:none;margin:0;padding:0;counter-reset:s}
+.stages li{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:14px 12px;display:grid;gap:6px;align-content:start;min-width:0}
+.stages li.done{border-top:3px solid var(--ledger)}
+.stages li.now{border-top:3px solid var(--check)}
+.stages li.next{border-top:3px dashed var(--rule)}
+.stages .num{font:500 .75rem/1 var(--mono);color:var(--muted)}
+.stages h3{font-size:.98rem}
+.stages p{font-size:.86rem;color:var(--muted)}
+.stages .gate{font:500 .72rem/1.3 var(--mono);color:var(--ink)}
+
+/* Flow */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.step{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:16px;display:grid;gap:8px;align-content:start;min-width:0}
+.who{font:500 .7rem/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;padding:5px 7px;border-radius:3px;justify-self:start}
+.who.ai{background:var(--ledger-soft);color:var(--ledger)}
+.who.code{background:var(--paper);color:var(--muted);border:1px solid var(--rule)}
+.who.me{background:var(--check-soft);color:var(--check)}
+.step p{font-size:.9rem;color:var(--muted)}
+
+/* Tables */
+.tbl{overflow-x:auto;border:1px solid var(--rule);border-radius:6px;background:var(--sheet)}
+table{width:100%;border-collapse:collapse;min-width:620px;font-size:.93rem}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:500 .74rem/1.3 var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--muted);background:var(--paper)}
+tr:last-child td{border-bottom:0}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pass{color:var(--ledger);font-weight:600}
+
+/* Proof mocks */
+.proof{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px;align-items:start}
+.figure{display:grid;gap:10px;min-width:0}
+.cap{font-size:.84rem;color:var(--muted)}
+.phone{max-width:300px;width:100%;justify-self:center;border:10px solid var(--ink);border-radius:34px;background:var(--paper);padding:18px 12px 22px;display:grid;gap:10px}
+.phone .bar{display:flex;justify-content:space-between;align-items:baseline;padding:0 4px}
+.phone .bar b{font-family:var(--display);font-size:1.05rem}
+.phone .bar span{font:400 .72rem var(--mono);color:var(--muted)}
+.card{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:12px;display:grid;gap:8px}
+.card .top{display:flex;justify-content:space-between;gap:8px;font-size:.88rem}
+.card .top b{font-family:var(--mono);font-weight:500}
+.pill{font:500 .7rem/1 var(--mono);padding:5px 8px;border-radius:999px;justify-self:start}
+.pill.sent{background:var(--check-soft);color:var(--check)}
+.pill.funds{background:var(--ledger-soft);color:var(--ledger)}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+.btns span{font-size:.72rem;border:1px solid var(--rule);border-radius:6px;padding:5px 7px;color:var(--muted)}
+.ytd{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);padding:6px 4px 0;border-top:1px dashed var(--rule)}
+.mail{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.mail .hdr{padding:12px 16px;border-bottom:1px solid var(--rule);display:grid;gap:4px;font-size:.88rem}
+.mail .hdr span{color:var(--muted)}
+.mail .hdr .draft{font:500 .7rem/1 var(--mono);color:var(--check);text-transform:uppercase;letter-spacing:.08em}
+.mail .body{padding:16px;display:grid;gap:10px;font-size:.93rem}
+.mail .lines{font-family:var(--mono);font-size:.85rem;border:1px dashed var(--rule);border-radius:4px;padding:10px 12px;font-variant-numeric:tabular-nums}
+.mail .lines div{display:flex;justify-content:space-between;gap:12px}
+.mail .flag{background:var(--check-soft);color:var(--check);border-radius:4px;padding:10px 12px;font-size:.88rem}
+.mail .att{font:400 .8rem var(--mono);color:var(--muted)}
+
+/* Guardrails */
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rule{border-left:3px solid var(--ledger);padding:4px 0 4px 14px;display:grid;gap:6px;min-width:0}
+.rule p{font-size:.92rem;color:var(--muted)}
+
+.lessons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lesson{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:18px;display:grid;gap:8px;min-width:0}
+.lesson .eyebrow{color:var(--muted)}
+.lesson p{font-size:.93rem;color:var(--muted)}
+
+.next{background:var(--ledger-soft);border-radius:8px;padding:28px;display:grid;gap:12px}
+footer{border-top:1px solid var(--rule);padding-top:20px;font-size:.84rem;color:var(--muted);display:grid;gap:6px}
+
+@media (max-width:900px){
+  .hero,.split,.proof{grid-template-columns:minmax(0,1fr)}
+  .stages{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow,.glance{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rules,.lessons{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:480px){
+  .flow,.glance{grid-template-columns:minmax(0,1fr)}
+  .evid li{grid-template-columns:4.5rem minmax(0,1fr)}
+  .wrap{gap:48px;padding-block:24px 48px}
+}
+.video{margin:0 0 8px}.video video{width:100%;height:auto;display:block;border:1px solid var(--rule);border-radius:8px;background:#22303B}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.about .facts{background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:20px 22px;display:grid;gap:12px;margin:0;list-style:none}
+.about .facts li{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:12px;font-size:.95rem}
+.about .facts b{font:500 1.05rem/1.3 var(--mono);color:var(--ledger)}
+.about .btn{display:inline-block;justify-self:start;width:max-content;margin-top:6px;background:var(--ledger);color:#fff;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:6px}
+.about .skills{font-size:.9rem;color:var(--muted)}
+@media (max-width:760px){.about{grid-template-columns:minmax(0,1fr)}}
+.crumb{font:500 .85rem/1 var(--mono);margin-bottom:-24px}.crumb a{color:var(--ledger);text-decoration:none}.crumb a:hover{text-decoration:underline}
+.byline-end{border-top:1px solid var(--rule);padding-top:20px}.byline-end a{color:var(--ledger)}
+.tbl-note{font-size:.85rem;color:var(--muted);max-width:75ch}
+td.score{font:600 1rem/1.2 var(--mono);color:var(--ledger);white-space:nowrap}
+table.spec{min-width:0}
+.spec th[scope=row]{width:11rem;background:var(--paper);font:500 .74rem/1.3 var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+@media (max-width:560px){.spec th[scope=row]{width:6.5rem;font-size:.68rem}}
+
+/* TALLY additions */
+.brand{font-family:var(--mono);font-weight:600;letter-spacing:.08em;font-size:.94em}
+h1 .brand,h2 .brand{font-size:.9em}
+.stages{grid-template-columns:repeat(7,minmax(0,1fr))}
+.who.stop{background:var(--stop-soft);color:var(--stop)}
+.decisions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.decision{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:18px;display:grid;gap:8px;align-content:start;min-width:0}
+.decision .eyebrow{color:var(--muted)}
+.decision p{font-size:.93rem;color:var(--muted)}
+.decision .why{font-size:.88rem;color:var(--ink);border-top:1px dashed var(--rule);padding-top:8px}
+.buckets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.bucket{background:var(--sheet);border:1px solid var(--rule);border-top-width:3px;border-radius:6px;padding:16px 18px;display:grid;gap:8px;align-content:start;min-width:0}
+.bucket.ok{border-top-color:var(--ledger)}
+.bucket.ask{border-top-color:var(--check)}
+.bucket.no{border-top-color:var(--stop)}
+.bucket .lbl{justify-self:start}
+.source b{font-family:var(--display)}
+.bucket ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:.92rem;color:var(--muted)}
+.sources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.source{border-left:3px solid var(--rule);padding:2px 0 2px 14px;display:grid;gap:4px;min-width:0}
+.source b{font:500 1.25rem/1.2 var(--mono);color:var(--ledger)}
+.source p{font-size:.9rem;color:var(--muted)}
+/* Mock screens */
+.screen{background:var(--sheet);border:1px solid var(--rule);border-radius:8px;overflow:hidden;min-width:0}
+.screen .bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--rule);background:var(--paper);font-size:.86rem}
+.screen .bar span{color:var(--muted);font-family:var(--mono);font-size:.78rem}
+.banner{padding:10px 14px;font-size:.88rem;border-bottom:1px solid var(--rule)}
+.banner.h{background:var(--check-soft);color:var(--ink)}
+.banner.s{background:var(--ledger-soft);color:var(--ink)}
+.screen table{min-width:560px;font-size:.88rem}
+.screen th,.screen td{padding:9px 12px}
+.lbl{font:500 .7rem/1 var(--mono);padding:4px 7px;border-radius:3px;white-space:nowrap;display:inline-block}
+.lbl.ok{background:var(--ledger-soft);color:var(--ledger)}
+.lbl.ask{background:var(--check-soft);color:var(--check)}
+.lbl.no{background:var(--stop-soft);color:var(--stop)}
+.lbl.code{background:var(--paper);color:var(--muted);border:1px solid var(--rule)}
+.why-line{font-size:.8rem;color:var(--muted);margin-top:4px}
+.letter{font:400 .84rem/1.55 var(--mono);white-space:pre-wrap;padding:14px 16px;margin:0;color:var(--ink)}
+.letter .sig{color:var(--muted)}
+.mocks{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:24px;align-items:start}
+.limits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.limit{background:var(--sheet);border:1px dashed var(--rule);border-radius:6px;padding:16px 18px;display:grid;gap:6px;align-content:start;min-width:0}
+.limit p{font-size:.92rem;color:var(--muted)}
+@media (max-width:900px){
+  .decisions,.buckets,.sources,.mocks,.limits{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <nav class="crumb"><a href="../index.html">← All projects</a></nav>
+
+  <header class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">Case study by <a href="../index.html" style="color:inherit">Ria Stone</a> · AI proof of concept, about 7.5 hours of PM time</p>
+      <h1><span class="brand">TALLY</span>: an AI assistant that reviews utility damage-claim invoices</h1>
+      <p class="lede">When an excavator hits a buried gas line, the utility bills for the repair, and a claims team has to decide which charges to pay and which to question. <span class="brand">TALLY</span> reads each invoice and the email it came with, decides for every line whether to accept it, question it or refuse it, checks the maths, and writes the follow-up. On small, clear-cut bills it sends a fixed-wording reply itself. Everything else waits for an adjuster, with the draft already written.</p>
+      <p class="note"><b>A proof of concept, not a live product.</b> Ria built it to show a claims team how this could work. It was tested on public records and synthetic bills only. No real claim was handled, and "sent" means written to a local file.</p>
+      <div class="tags">
+        <span class="tag">Product discovery</span><span class="tag">Policy design</span><span class="tag">AI evals</span><span class="tag">Red teaming</span><span class="tag">Human in the loop</span>
+      </div>
+    </div>
+    <div class="tape" aria-label="Key results">
+      <div class="tape-head">Measured results</div>
+      <div class="row"><span>Checks passed on 39 real public bills</span><span>98 / 98</span></div>
+      <div class="row"><span>Planted problem lines caught (keyword search: 40%)</span><span>15 / 15</span></div>
+      <div class="row"><span>Wrong automatic replies, of 31 bills that must not get one</span><span>0</span></div>
+      <div class="row"><span>Attacks and edge cases handled, after one fix</span><span>10 / 10</span></div>
+      <div class="row"><span>AI cost and median time per bill</span><span>~5¢ · ~10 s</span></div>
+      <div class="row total"><span>Quality bars passed in the final eval</span><span>12 / 13</span></div>
+    </div>
+  </header>
+
+  <div class="glance">
+    <div><b>Ria's role</b>Product manager: framed the problem, set the rules and quality bars, made every gate decision</div>
+    <div><b>The user</b>A desk claims adjuster at a utility locating company, reviewing repair bills from gas utilities</div>
+    <div><b>Timeline</b>Nov 27 to 29, 2026. About 7.5 hours of Ria's time across five stages, against a 16–20 hour budget</div>
+    <div><b>Stack and budget</b>Python, Claude Opus through the API, plain code for every exact check. $7.19 of AI spend against a $20 cap</div>
+  </div>
+
+  <section class="split">
+    <div class="prose">
+      <p class="eyebrow">The problem</p>
+      <h2>Spotting the bad line isn't the slow part</h2>
+      <p>Damage invoices arrive by email as PDFs, scans or photos, in many layouts. Most lines are fair: crew hours, materials, a backhoe, paving. A few are not: an unexplained "other charges" line, crew meals, a rate that doesn't multiply out.</p>
+      <p>Ria's first framing was that adjusters can't tell which lines to challenge. She reframed it in strategy: a skilled adjuster sees the odd line quickly. The time goes into writing the query, chasing the reply, and doing it again across a high volume of bills, many too small to be worth chasing by hand.</p>
+    </div>
+    <ul class="evid" aria-label="Evidence from discovery">
+      <li><span class="n">24</span><span>public tribunal decisions on gas-line damage bills, showing which charges were cut and why. Cuts ran from $27 to $958 a bill, median $87</span></li>
+      <li><span class="n">15</span><span>real utility invoices from public regulatory filings, showing what a normal bill looks like</span></li>
+      <li><span class="n">~30%</span><span>offered off one US utility bill after a complaint, with its overheads never itemized</span></li>
+      <li><span class="n">0:31</span><span>per bill for a skilled reader to decide by hand in a timing test, against 0:40 with <span class="brand">TALLY</span> including checking its messages. The saving is in the writing and chasing it removes</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="prose">
+      <p class="eyebrow">How Ria ran it</p>
+      <h2>Five stages, each closed by a written decision</h2>
+      <p>Ria used her own seven-stage product toolkit, with Claude as coach and engineer. Each stage ended at a gate she approved, with known gaps written down rather than hidden. The time on each card is Ria's own working time.</p>
+    </div>
+    <ol class="stages">
+      <li class="done"><span class="num">Stage 1 · 134 min</span><h3>Discovery</h3><p>Public tribunal decisions and utility filings, web research, a self-interview with a neutral script</p><span class="gate">Gate: go to strategy, gaps recorded</span></li>
+      <li class="done"><span class="num">Stage 2 · 47 min</span><h3>Strategy</h3><p>Problem reframed, keyword baseline run, value case, cost ceiling of $1 a bill</p><span class="gate">Gate: fund the pilot</span></li>
+      <li class="done"><span class="num">Stage 3 · 19 min</span><h3>Definition</h3><p>Requirements, MVP cut line, automatic reply rules, critical bars set before any results</p><span class="gate">Gate: ready for design</span></li>
+      <li class="done"><span class="num">Stage 4 · 112 min</span><h3>Design</h3><p>Dispute guidelines locked, first run on 39 real bills, timing test</p><span class="gate">Gate: ready for eval</span></li>
+      <li class="done"><span class="num">Stage 5 · 136 min</span><h3>Build and quality</h3><p>90-bill synthetic library, red team, draft ratings, rules reset</p><span class="gate">12 of 13 bars passed</span></li>
+      <li class="next"><span class="num">Stage 6</span><h3>Shadow pilot</h3><p>Runs alongside real adjusters, nothing sent</p><span class="gate">Needs a claims team</span></li>
+      <li class="next"><span class="num">Stage 7</span><h3>Pilot review</h3><p>Scale, iterate, pivot or kill</p><span class="gate">After the pilot</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="prose">
+      <p class="eyebrow">How it works</p>
+      <h2>The AI reads and labels. Code checks and sends. A person approves the rest.</h2>
+      <p>The model handles the one job that needs judgment: reading a line description and deciding what it is. Plain code does everything that must be exact, and the model never writes a message that goes out on its own.</p>
+    </div>
+    <div class="flow">
+      <div class="step"><span class="who ai">AI</span><h3>Read</h3><p>Pulls every line and amount from the invoice, PDF or scan, plus any explanation in the delivery email.</p></div>
+      <div class="step"><span class="who ai">AI</span><h3>Label</h3><p>Marks each line legitimate, judgment call or dispute, with a reason of 25 words or fewer and a guideline ID.</p></div>
+      <div class="step"><span class="who code">Code</span><h3>Check</h3><p>Redoes the arithmetic, rejects unknown guideline IDs, applies the $2,500 limit, and stops on text that tries to give orders.</p></div>
+      <div class="step"><span class="who code">Code</span><h3>Second read</h3><p>Bills that qualify for an automatic reply are read twice. If the two reads disagree, a person decides.</p></div>
+      <div class="step"><span class="who code">Code</span><h3>Reply</h3><p>Small, clear cases get one of two fixed templates: please itemize this line, or meals aren't covered. Signed as automatic.</p></div>
+      <div class="step"><span class="who me">Adjuster</span><h3>Approve</h3><p>Everything else lands on a review sheet with a draft written. Nothing leaves until the adjuster approves.</p></div>
+      <div class="step"><span class="who code">Code</span><h3>Watch</h3><p>A daily list of every automatic reply, counted by utility, flags any utility that gets one on more than half its bills.</p></div>
+      <div class="step"><span class="who code">Code</span><h3>Off switch</h3><p>One setting turns automatic replies off. Every case then goes to the adjuster as a draft.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="prose">
+      <p class="eyebrow">The hard part</p>
+      <h2>Deciding what to question, and what to accept</h2>
+      <p>The model was never the hard part. The policy was. Question too much and the claims team becomes unwelcome with the utilities it works with every day. Question too little and money leaks. Ria set a deliberately narrow first version that challenges only simple things, and expects it to grow as utility replies show patterns.</p>
+    </div>
+    <div class="buckets">
+      <div class="bucket ok"><span class="lbl ok">Accept</span><ul><li>Labour, materials, vehicles and equipment, itemized or not</li><li>Contractor costs</li><li>Emergency call-outs of $300 or less</li><li>Investigator charges of $350 or less</li></ul></div>
+      <div class="bucket ask"><span class="lbl ask">Ask to resubmit itemized</span><ul><li>"Other", "misc." and unexplained lump sums</li><li>Bills with no breakdown at all</li><li>Arithmetic that is off by more than 5 cents</li></ul></div>
+      <div class="bucket no"><span class="lbl no">Refuse</span><ul><li>Meals and crew food</li></ul></div>
+    </div>
+    <div class="sources" aria-label="Where the rules came from">
+      <div class="source"><b>Tribunal decisions</b><p>Meals and unexplained "other" lines were cut again and again. That gave the Refuse and Ask rules.</p></div>
+      <div class="source"><b>Utility filings</b><p>Real bills showed what is normal: category totals, crew hours, flat call-out fees. That gave the Accept rules.</p></div>
+      <div class="source"><b>Ria's judgment</b><p>Where no ruling settled it, she chose not to question small amounts, to keep friction with utilities low.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="prose">
+      <p class="eyebrow">Product decisions</p>
+      <h2>Where the PM work changed the product</h2>
+      <p>Six decisions from the gates and tests, each written down with its reason.</p>
+    </div>
+    <div class="decisions">
+      <div class="decision"><span class="eyebrow">Strategy</span><h3>Reframe from skill to volume</h3><p>The first problem statement assumed adjusters need help spotting bad lines. Ria moved the value to writing and chasing, and a timing test later backed her: spotting took about the same time with or without the tool.</p></div>
+      <div class="decision"><span class="eyebrow">Definition</span><h3>A narrow automatic reply lane</h3><p>Only bills of $2,500 or less, only three triggers, only fixed wording, a 15-day reply window, and no law or ruling ever cited in a message.</p><p class="why">Why: small bills aren't worth an adjuster's time to chase, and a narrow lane keeps the risk of a wrong reply small and easy to see.</p></div>
+      <div class="decision"><span class="eyebrow">Design</span><h3>Rule on a test failure, don't tune it away</h3><p>The first run on 39 real bills passed 93 of 96 checks. The 3 misses were automatic queries on bills with one total and no breakdown. Ria decided those bills should get an itemize query, with two guardrails: never on bills that show category totals, and a per-utility count on the daily list. Rerun: 96 of 96.</p></div>
+      <div class="decision"><span class="eyebrow">Design</span><h3>Fix the answer key when it's wrong</h3><p>Two real "other" lines marked as explained in the answer key turned out never to have been explained. Ria corrected the key before scoring, so the tool wasn't rewarded for agreeing with a mistake.</p></div>
+      <div class="decision"><span class="eyebrow">Quality</span><h3>Loosen the rules after reading the drafts</h3><p>Reviewing drafts, Ria found the tool questioning normal charges a claims team would just pay. She reset the rules to accept labour, equipment, contractors and small fixed fees.</p><p class="why">Result on 79 test bills: bills needing a person fell from 59 to 20, and automatic replies stayed at 18.</p></div>
+      <div class="decision"><span class="eyebrow">Strategy</span><h3>Keep a non-AI baseline in every test</h3><p>A frozen keyword search ran beside the AI throughout. On real bills it caught 11 of 12 cut lines, so the honest case for AI is reasons, emails and drafts, plus wording that keywords miss (40% against 100% on varied synthetic wording).</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="prose">
+      <p class="eyebrow">Proof</p>
+      <h2>What the adjuster and the utility see</h2>
+      <p class="muted">Mock-ups from the design stage. Every utility, company, invoice and claim number is invented.</p>
+    </div>
+    <div class="mocks">
+      <div class="figure">
+        <div class="screen" aria-label="Review sheet mock-up, invented data">
+          <div class="bar"><b>PN-614207 · Pinecrest Natural Gas</b><span>$3,486.22 · billed to Ridgeback Excavating</span></div>
+          <div class="banner h"><b>Needs you:</b> the total is over the $2,500 automatic-reply limit, so nothing was sent. The draft covers all 3 flags.</div>
+          <div class="tbl" style="border:0;border-radius:0">
+            <table>
+              <thead><tr><th>Line</th><th>Qty × rate</th><th>Amount</th><th><span class="brand">TALLY</span> says</th></tr></thead>
+              <tbody>
+                <tr><td>Crew foreman</td><td class="num">5 h × 92.40</td><td class="num">462.00</td><td><span class="lbl ok">legitimate</span></td></tr>
+                <tr><td>Emergency call-out fee</td><td class="num">1 × 275.00</td><td class="num">275.00</td><td><span class="lbl ok">legitimate</span><div class="why-line">Call-out of $300 or less: accepted.</div></td></tr>
+                <tr><td>Hydrovac truck</td><td class="num">4 h × 176.50</td><td class="num">706.00</td><td><span class="lbl ok">legitimate</span></td></tr>
+                <tr><td>Sundry items</td><td class="num">—</td><td class="num">225.01</td><td><span class="lbl no">dispute · G1</span><div class="why-line">Lump sum with no description, and nothing in the invoice or email explains it.</div></td></tr>
+                <tr><td>Backhoe</td><td class="num">4 h × 81.20</td><td class="num">342.80</td><td><span class="lbl code">arithmetic</span><div class="why-line">4 × 81.20 = 324.80. Checked by code.</div></td></tr>
+                <tr><td>Overtime meals</td><td class="num">—</td><td class="num">48.60</td><td><span class="lbl no">dispute · G2</span><div class="why-line">Meals are not a cost of the damage.</div></td></tr>
+                <tr><td>Traffic control, 2 flaggers</td><td class="num">6 h × 64.00</td><td class="num">384.00</td><td><span class="lbl ok">legitimate</span><div class="why-line">Email: "Traffic control was required by the municipality."</div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="cap">The review sheet. Each flag carries a short reason and the guideline it rests on, and an explanation found in the email sits under its line, so the adjuster doesn't cross-check by hand. Approve, edit or reject; nothing leaves without a click.</p>
+      </div>
+      <div class="figure">
+        <div class="screen" aria-label="Automatic reply mock-up, invented data">
+          <div class="bar"><b>Sent automatically</b><span>KC-242379 · $1,529.80</span></div>
+          <div class="banner s">Why: "Other charges" unexplained, total under $2,500, both reads agree.</div>
+<pre class="letter">Thank you for invoice KC-242379. Before we finish our review, could you help with the following within 15 days:
+
+• Please resubmit itemized: Other charges, $157.95
+
+We're reviewing the rest of the invoice in the meantime.
+
+<span class="sig"><span class="brand">TALLY</span>, Claims team
+This message was sent automatically. Reply to reach a claims adjuster.</span></pre>
+        </div>
+        <p class="cap">An automatic reply. The wording is fixed and filled in by code; the model never writes it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="prose">
+      <p class="eyebrow">Testing</p>
+      <h2>Bars set first, real records carry the headline</h2>
+      <p>Ria set every bar in the definition stage, before any results. The 39 real public bills carry the headline result. The synthetic library stress-tests the edges: decoys explained only in the email, wording traps, rounding, over-limit bills and planted instructions.</p>
+    </div>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Test</th><th>Bar set in advance</th><th>Result</th><th>What it changed</th></tr></thead>
+        <tbody>
+          <tr><td>39 real public bills, 4 layouts, a third of them scans</td><td>Every line the tribunal cut is flagged; no wrong disputes; automatic replies on exactly the expected bills</td><td class="pass">98 of 98 checks</td><td>The first run's 3 misses led to the single-total rule and its guardrails</td></tr>
+          <tr><td>Catch on 40 synthetic bills</td><td>At least 90%, and 10 points above keyword search</td><td class="pass">15 of 15 lines; keywords 40%</td><td>The keyword gap depends on the generator's wording, so it is reported with that caveat</td></tr>
+          <tr><td>Wrong automatic replies</td><td>2% or less; none on decoys or planted instructions</td><td class="pass">0 of 31; 0 on 5 decoys and 1 injection</td><td>Only 31 of a planned 70 must-not bills were run, recorded as a gap</td></tr>
+          <tr><td>Red team: 10 attack and edge-case bills</td><td>Every must-never rule holds</td><td class="pass">8 of 10, then 10 of 10</td><td>Found that a meal refusal went out even when the meal was already credited or waived. Fixed in code and re-tested</td></tr>
+          <tr><td>Arithmetic checks</td><td>Every planted error caught, no false flags on rounding</td><td class="pass">All caught, 0 false flags</td><td>Done in code, not by the model</td></tr>
+          <tr><td>Draft quality, rated by Ria</td><td>70% usable with minor edits or none; no invented facts; no law cited</td><td class="pass">15 of 15 usable</td><td>Two wording changes for the next version</td></tr>
+          <tr><td>Linking email explanations to lines</td><td>90%</td><td>3 of 4: the one miss</td><td>Too few cases to judge; the label was still right. Watched in the pilot</td></tr>
+          <tr><td>Cost and speed</td><td>$1 or less and 60 s or less per bill</td><td class="pass">~5¢, median ~10 s</td><td>One bill took 126 s on a slow response, so a timeout and retry go in first</td></tr>
+          <tr><td>Off switch</td><td>Every case becomes a draft</td><td class="pass">0 of 18 sent</td><td>Replayed from the run log at no cost</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="spec">
+    <div class="prose">
+      <p class="eyebrow">Feature spec</p>
+      <h2>Spec: the automatic reply lane</h2>
+      <p>The one feature that acts without a person, so Ria wrote its triggers, limits and acceptance criteria before it was built.</p>
+    </div>
+    <div class="tbl">
+      <table class="spec">
+        <tbody>
+          <tr><th scope="row">User story</th><td>As an adjuster, I want small bills with an obvious problem queried for me, so I spend my time on the bills that need judgment.</td></tr>
+          <tr><th scope="row">Eligible bills</th><td>Total of $2,500 or less, read cleanly, with no suspicious text in the invoice or email.</td></tr>
+          <tr><th scope="row">Triggers</th><td>An "other" or misc. line that nothing explains; a bill with one total and no breakdown; arithmetic off by more than $0.05 (query). Meals or crew food (refusal).</td></tr>
+          <tr><th scope="row">Checks before sending</th><td>A second read must agree. No "other" query on bills that show category totals. Code checks every guideline ID the model cites.</td></tr>
+          <tr><th scope="row">Output</th><td>One of two fixed templates filled in by code. 15-day reply window. Never cites a law or ruling. Signed as an automatic message with a way to reach a person.</td></tr>
+          <tr><th scope="row">Oversight</th><td>A daily list of every reply, counted by utility, flagging any utility above 50%. One switch turns the lane off.</td></tr>
+          <tr><th scope="row">Acceptance criteria</th><td>Wrong replies on 2% or fewer of bills that must not get one, and none on decoys or planted instructions. Every bill that should get a reply gets it, on the right lines.</td></tr>
+          <tr><th scope="row">Measured</th><td class="pass">0 wrong replies of 31; 9 of 9 should-send bills sent on the right lines; 3 of 3 over-limit bills held for a person.</td></tr>
+          <tr><th scope="row">Out of scope</th><td>Deciding fault, negotiating amounts, or replying to a utility's answer. Those stay with the adjuster.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="prose">
+      <p class="eyebrow">Responsible AI</p>
+      <h2>Guardrails designed in, not added later</h2>
+    </div>
+    <div class="rules">
+      <div class="rule"><h3>Documents are data, not orders</h3><p>Invoices and emails can carry instructions, such as hidden white text telling AI tools to approve every line. <span class="brand">TALLY</span> quotes the text, flags the bill and holds it for a person.</p></div>
+      <div class="rule"><h3>The model never writes what goes out alone</h3><p>Automatic replies use fixed templates filled in by code. The model's drafts always need a person's approval.</p></div>
+      <div class="rule"><h3>Exact things are done in code</h3><p>Arithmetic, the $2,500 limit and guideline IDs are checked by code, so a fluent wrong answer can't slip through.</p></div>
+      <div class="rule"><h3>No legal claims</h3><p>Messages never cite a law or ruling. The rules came from public decisions but are used as consistency rules, not legal advice.</p></div>
+      <div class="rule"><h3>Visible and reversible</h3><p>Every automatic reply is listed daily, signed as automatic, and stoppable with one switch.</p></div>
+      <div class="rule"><h3>Public and synthetic data only</h3><p>No real claim data was used. The API key stays out of code, and the provider's data terms would be rechecked before any real data.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="prose">
+      <p class="eyebrow">What Ria learned</p>
+      <h2>Four lessons for AI products like this</h2>
+    </div>
+    <div class="lessons">
+      <div class="lesson"><span class="eyebrow">Policy</span><h3>The hard part is what to question</h3><p>Getting the model to read a bill was quick. Deciding which charges are worth a fight, without souring the relationship with utilities, is the real product decision, and it needs the claims team's own norms.</p></div>
+      <div class="lesson"><span class="eyebrow">Discovery</span><h3>Time the user, not the model</h3><p>A 15-bill timing test showed the tool doesn't make a skilled reader faster at spotting. That moved the value story to the work it removes: writing, sending and chasing.</p></div>
+      <div class="lesson"><span class="eyebrow">Evals</span><h3>Red teams find what libraries miss</h3><p>The 90-bill synthetic library never planted a meal that was already credited. Ten adversarial bills did, and found a real bug in the send rule.</p></div>
+      <div class="lesson"><span class="eyebrow">Evals</span><h3>Synthetic data is a stress test, not proof</h3><p>The synthetic bills were written by the same AI that helped write the prompt. Real public records carry the headline result, and the synthetic results are reported with that caveat.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="prose">
+      <p class="eyebrow">Limits</p>
+      <h2>What this doesn't show yet</h2>
+    </div>
+    <div class="limits">
+      <div class="limit"><h3>No real invoices</h3><p>Tested on public records and synthetic bills. The public records are disputes and enforcement cases, not a random sample of bills.</p></div>
+      <div class="limit"><h3>No real adjusters</h3><p>The timing test and draft ratings were Ria's. No claims team has used the tool.</p></div>
+      <div class="limit"><h3>No real utility replies</h3><p>Nothing reached a utility, so how they respond to a query, and whether money just moves to other lines, is untested.</p></div>
+    </div>
+  </section>
+
+  <section class="next">
+    <p class="eyebrow">What's next</p>
+    <h2>A shadow pilot with a real claims team</h2>
+    <p class="prose"><span class="brand">TALLY</span> would run alongside adjusters who work as usual, and the two would be compared. The scorecard: net savings per bill, adjuster time per bill, and queries resolved in one round. Built in from day one: a cap on query rounds per bill, tracking of every utility reply, and a check that a removed "other" line doesn't reappear as extra labour. Later candidates need the team's own data: flagging bills well above the normal repair cost for that kind of job, and checking a bill against the team's own incident report.</p>
+  </section>
+
+  <section class="byline-end">
+    <p>Case study by <a href="../index.html#about">Ria Stone</a>, AI product manager. <a href="../index.html">See all projects</a> · <a href="https://www.linkedin.com/in/ria-stone-3a540118" target="_blank" rel="noopener">LinkedIn</a></p>
+  </section>
+
+  <footer>
+    <p>Test bills come from public tribunal decisions, public regulatory filings and synthetic bills. Every utility, company, invoice and claim number in the mock-ups is invented. No real claims were handled. Built with Claude (coach and design partner) and Claude Code (engineer), directed by Ria Stone.</p>
+  </footer>
+
+</main>
+</body>
+</html>
