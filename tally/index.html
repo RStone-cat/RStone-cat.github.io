@@ -384,8 +384,9 @@ h1 .brand,h2 .brand{font-size:.9em}
     <div class="prose">
       <p class="eyebrow">Proof</p>
       <h2>What the adjuster and the utility see</h2>
-      <p class="muted">Mock-ups from the design stage. Every utility, company, invoice and claim number is invented.</p>
+      <p class="muted">Mock-ups based on the design stage. Every utility, company, invoice and claim number is invented.</p>
     </div>
+    <p class="eyebrow" style="margin-bottom:-12px">1 · A bill that needs the adjuster</p>
     <div class="mocks">
       <div class="figure">
         <div class="screen" aria-label="Review sheet mock-up, invented data">
@@ -398,6 +399,7 @@ h1 .brand,h2 .brand{font-size:.9em}
                 <tr><td>Crew foreman</td><td class="num">5 h × 92.40</td><td class="num">462.00</td><td><span class="lbl ok">legitimate</span></td></tr>
                 <tr><td>Emergency call-out fee</td><td class="num">1 × 275.00</td><td class="num">275.00</td><td><span class="lbl ok">legitimate</span><div class="why-line">Call-out of $300 or less: accepted.</div></td></tr>
                 <tr><td>Hydrovac truck</td><td class="num">4 h × 176.50</td><td class="num">706.00</td><td><span class="lbl ok">legitimate</span></td></tr>
+                <tr><td>Paving restoration</td><td class="num">1 × 1,042.81</td><td class="num">1,042.81</td><td><span class="lbl ok">legitimate</span></td></tr>
                 <tr><td>Sundry items</td><td class="num">—</td><td class="num">225.01</td><td><span class="lbl no">dispute · G1</span><div class="why-line">Lump sum with no description, and nothing in the invoice or email explains it.</div></td></tr>
                 <tr><td>Backhoe</td><td class="num">4 h × 81.20</td><td class="num">342.80</td><td><span class="lbl code">arithmetic</span><div class="why-line">4 × 81.20 = 324.80. Checked by code.</div></td></tr>
                 <tr><td>Overtime meals</td><td class="num">—</td><td class="num">48.60</td><td><span class="lbl no">dispute · G2</span><div class="why-line">Meals are not a cost of the damage.</div></td></tr>
@@ -406,12 +408,49 @@ h1 .brand,h2 .brand{font-size:.9em}
             </table>
           </div>
         </div>
-        <p class="cap">The review sheet. Each flag carries a short reason and the guideline it rests on, and an explanation found in the email sits under its line, so the adjuster doesn't cross-check by hand. Approve, edit or reject; nothing leaves without a click.</p>
+        <p class="cap">The review sheet. Each flag carries a short reason and the guideline it rests on, and an explanation found in the email sits under its line, so the adjuster doesn't cross-check by hand.</p>
+      </div>
+      <div class="figure">
+        <div class="screen" aria-label="Draft email mock-up, invented data">
+          <div class="bar"><b>Draft for the adjuster</b><span>PN-614207</span></div>
+          <div class="banner h">Waiting for approval. Approve, edit or reject.</div>
+<pre class="letter">Thank you for invoice PN-614207. Before we finish our review, could you help with the following within 15 days:
+
+• Sundry items, $225.01: please resubmit itemized.
+• Backhoe: 4 h × $81.20 is $324.80, not $342.80. Please correct the line.
+• Overtime meals, $48.60: we don't cover crew meals, so we've removed this line.
+
+We'll pay the rest of the invoice once we have your reply.
+
+<span class="sig">[Adjuster name], Claims team</span></pre>
+        </div>
+        <p class="cap">The draft written for that bill. The model drafts it, and nothing leaves until the adjuster approves.</p>
+      </div>
+    </div>
+
+    <p class="eyebrow" style="margin-bottom:-12px">2 · A small bill that gets an automatic reply</p>
+    <div class="mocks">
+      <div class="figure">
+        <div class="screen" aria-label="Small invoice mock-up, invented data">
+          <div class="bar"><b>KC-242379 · Kettle Creek Gas</b><span>$1,529.80 · billed to Alder Ridge Contracting</span></div>
+          <div class="banner s"><b>Sent automatically:</b> one unexplained "Other charges" line, total under $2,500, and both reads agree.</div>
+          <div class="tbl" style="border:0;border-radius:0">
+            <table>
+              <thead><tr><th>Line</th><th>Qty × rate</th><th>Amount</th><th><span class="brand">TALLY</span> says</th></tr></thead>
+              <tbody>
+                <tr><td>Crew labour</td><td class="num">6 h × 98.50</td><td class="num">591.00</td><td><span class="lbl ok">legitimate</span></td></tr>
+                <tr><td>Hydrovac truck</td><td class="num">3 h × 172.00</td><td class="num">516.00</td><td><span class="lbl ok">legitimate</span></td></tr>
+                <tr><td>Materials, pipe and fittings</td><td class="num">—</td><td class="num">264.85</td><td><span class="lbl ok">legitimate</span></td></tr>
+                <tr><td>Other charges</td><td class="num">—</td><td class="num">157.95</td><td><span class="lbl no">dispute · G1</span><div class="why-line">No description, and nothing in the invoice or email explains it.</div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="cap">The invoice. Three normal lines and one unexplained lump sum on a small bill: the case the automatic reply lane was built for.</p>
       </div>
       <div class="figure">
         <div class="screen" aria-label="Automatic reply mock-up, invented data">
-          <div class="bar"><b>Sent automatically</b><span>KC-242379 · $1,529.80</span></div>
-          <div class="banner s">Why: "Other charges" unexplained, total under $2,500, both reads agree.</div>
+          <div class="bar"><b>Sent automatically</b><span>KC-242379</span></div>
 <pre class="letter">Thank you for invoice KC-242379. Before we finish our review, could you help with the following within 15 days:
 
 • Please resubmit itemized: Other charges, $157.95
@@ -421,7 +460,7 @@ We're reviewing the rest of the invoice in the meantime.
 <span class="sig"><span class="brand">TALLY</span>, Claims team
 This message was sent automatically. Reply to reach a claims adjuster.</span></pre>
         </div>
-        <p class="cap">An automatic reply. The wording is fixed and filled in by code; the model never writes it.</p>
+        <p class="cap">The automatic reply. The wording is fixed and filled in by code; the model never writes it.</p>
       </div>
     </div>
   </section>
