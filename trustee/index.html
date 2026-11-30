@@ -190,8 +190,8 @@ table.spec{min-width:0}
     <div class="hero-text">
       <p class="eyebrow">Case study by <a href="../index.html" style="color:inherit">Ria Stone</a> · AI product, discovery to live in 10 days</p>
       <h1>An AI assistant that turns emailed receipts into ready-to-send reimbursement requests</h1>
-      <p class="lede">Tina is the trustee of a family trust. Every expense meant hours of reading email, retyping amounts and chasing steps. Ria, the product manager, ran the problem through a full product process, then built and shipped the tool herself with Claude and Claude Code. Tina reviews and sends every request; the AI only drafts.</p>
-      <p class="note"><b>About Tina:</b> Tina is a pseudonym for the real user. Ria is Tina in real life, so this is a product with one user. Ria kept Tina's needs as a user separate from her own needs as PM at every stage.</p>
+      <p class="lede">Tina is the trustee of a family trust. Every expense meant hours of reading email, retyping amounts and chasing steps. As the product manager, I ran the problem through a full product process. Then I built and shipped the tool myself with Claude and Claude Code. Tina reviews and sends every request; the AI only drafts.</p>
+      <p class="note"><b>About Tina:</b> Tina is a pseudonym for the real user. I am Tina in real life, so this is a product with one user. At every stage I kept Tina's needs as a user separate from my own needs as PM.</p>
       <div class="tags">
         <span class="tag">Product discovery</span><span class="tag">Business case</span><span class="tag">AI evals</span><span class="tag">Responsible AI</span><span class="tag">Claude Code</span>
       </div>
@@ -203,12 +203,12 @@ table.spec{min-width:0}
       <div class="row"><span>AI cost to process 11 months of email</span><span>$0.79</span></div>
       <div class="row"><span>AI cost per receipt read</span><span>~$0.04</span></div>
       <div class="row"><span>Automated tests</span><span>72</span></div>
-      <div class="row total"><span>Ria's total time, plan to live</span><span>~13 h</span></div>
+      <div class="row total"><span>My total time, plan to live</span><span>~13 h</span></div>
     </div>
   </header>
 
   <div class="glance">
-    <div><b>Ria's role</b>Product manager and builder, directing Claude Code</div>
+    <div><b>My role</b>Product manager and builder, directing Claude Code</div>
     <div><b>The user</b>Tina, sole trustee of a family trust, who works long days</div>
     <div><b>Timeline</b>Nov 8 to Nov 25, 2026. Live since Nov 18. Pilot runs to Mar 31, 2027</div>
     <div><b>Stack and budget</b>Google Apps Script, Sheets, Gmail, Claude Opus and Haiku. Under $20 a month, 5 build days maximum</div>
@@ -242,9 +242,9 @@ table.spec{min-width:0}
 
   <section>
     <div class="prose">
-      <p class="eyebrow">How Ria ran it</p>
+      <p class="eyebrow">How I ran it</p>
       <h2>Evidence first, then build</h2>
-      <p>Ria used her own seven-stage product toolkit, with Claude as coach and Claude Code as the engineer. Each stage ends at a gate with a written decision. That structure is what keeps this from being "vibe coding": the build started from a measured problem, not a solution.</p>
+      <p>I used my own seven-stage product toolkit, with Claude as coach and Claude Code as the engineer. Each stage ends at a gate with a written decision. That structure is what keeps this from being "vibe coding": the build started from a measured problem, not a solution.</p>
     </div>
     <ol class="stages">
       <li class="done"><span class="num">Stage 1</span><h3>Discovery</h3><p>Self-interview with a neutral script, plus a look-back of real requests in email</p><span class="gate">Gate: go to strategy</span></li>
@@ -325,14 +325,14 @@ table.spec{min-width:0}
     <div class="prose">
       <p class="eyebrow">Testing</p>
       <h2>Only real runs count</h2>
-      <p>Every result below came from the real model on Tina's real email, run outside the chat. Ria set the bars in the definition stage, before seeing any results.</p>
+      <p>Every result below came from the real model on Tina's real email, run outside the chat. I set the bars in the definition stage, before seeing any results.</p>
     </div>
     <div class="tbl">
       <table>
         <thead><tr><th>Test</th><th>Bar set in advance</th><th>Result</th><th>What it changed</th></tr></thead>
         <tbody>
           <tr><td>Model bake-off on 11 real receipts (Opus, Sonnet, Haiku)</td><td>Vendor, date, total right on 9 of 10</td><td class="pass">All three met it</td><td>Chose Opus to read (~$0.04 per receipt) and Haiku to sort (~$0.001)</td></tr>
-          <tr><td>Scan of 11 months of email (5,307 emails, 850 candidates)</td><td>Find every trust receipt; draft no personal ones</td><td class="pass">11 of 11 found, 0 wrong drafts, $0.79</td><td>Found the same receipt arriving 2–3 times, so Ria added a duplicate guard</td></tr>
+          <tr><td>Scan of 11 months of email (5,307 emails, 850 candidates)</td><td>Find every trust receipt; draft no personal ones</td><td class="pass">11 of 11 found, 0 wrong drafts, $0.79</td><td>Found the same receipt arriving 2–3 times, so I added a duplicate guard</td></tr>
           <tr><td>Amount paid vs. amount charged (prompt v3)</td><td>Flag every receipt that may not match the card</td><td class="pass">11 of 11 on credit, 10 of 11 on paid, 1 extra flag</td><td>The request amount is now what was paid, not what was billed</td></tr>
           <tr><td>Rerun after rule changes</td><td>0 errors</td><td class="pass">0 errors, 10 correct drafts</td><td>Found and fixed a filter that was corrupting email IDs</td></tr>
           <tr><td>First live request</td><td>Status updates without a tap</td><td class="pass">Moved to "Funds received" on its own</td><td>Bank replies arrive as new emails, so the matching rule was rewritten</td></tr>
@@ -345,7 +345,7 @@ table.spec{min-width:0}
     <div class="prose">
       <p class="eyebrow">Feature spec</p>
       <h2>Spec: the trust-mail classifier</h2>
-      <p>The step that decides which emails are trust expenses. Everything downstream depends on it, so Ria wrote its rules and acceptance criteria before building it.</p>
+      <p>The step that decides which emails are trust expenses. Everything downstream depends on it, so I wrote its rules and acceptance criteria before building it.</p>
     </div>
     <div class="tbl">
       <table class="spec">
@@ -383,15 +383,15 @@ table.spec{min-width:0}
 
   <section>
     <div class="prose">
-      <p class="eyebrow">What Ria learned</p>
-      <h2>The project also tested Ria's toolkit</h2>
-      <p>Ria logged 29 places where her PM toolkit didn't fit, each with a proposed fix. Four that changed how she works:</p>
+      <p class="eyebrow">What I learned</p>
+      <h2>The project also tested my toolkit</h2>
+      <p>I logged 29 places where my PM toolkit didn't fit, each with a proposed fix. Four that changed how I work:</p>
     </div>
     <div class="lessons">
       <div class="lesson"><span class="eyebrow">Discovery</span><h3>Low-frequency work needs records, not diaries</h3><p>At about 5 withdrawals a year, a two-week diary would capture nothing. Rebuilding past requests from email timestamps gave measured evidence instead.</p></div>
-      <div class="lesson"><span class="eyebrow">Process</span><h3>With AI building, the prototype becomes the MVP</h3><p>The thin build took 1.75 hours and grew into the product. Ria merged build and quality into one stage, with evals running alongside the build.</p></div>
-      <div class="lesson"><span class="eyebrow">Governance</span><h3>Pilots need an investment gate</h3><p>Ria added Stage 7: a sponsor review that decides to scale, iterate, pivot or kill, based on the north star and stop rule.</p></div>
-      <div class="lesson"><span class="eyebrow">Estimating</span><h3>Count setup time</h3><p>About 40 minutes of Ria's first build session went to installing tools. Estimates for builders who aren't developers should include it.</p></div>
+      <div class="lesson"><span class="eyebrow">Process</span><h3>With AI building, the prototype becomes the MVP</h3><p>The thin build took 1.75 hours and grew into the product. I merged build and quality into one stage, with evals running alongside the build.</p></div>
+      <div class="lesson"><span class="eyebrow">Governance</span><h3>Pilots need an investment gate</h3><p>I added Stage 7: a sponsor review that decides to scale, iterate, pivot or kill, based on the north star and stop rule.</p></div>
+      <div class="lesson"><span class="eyebrow">Estimating</span><h3>Count setup time</h3><p>About 40 minutes of my first build session went to installing tools. Estimates for builders who aren't developers should include it.</p></div>
     </div>
   </section>
 
@@ -399,7 +399,7 @@ table.spec{min-width:0}
     <div class="prose">
       <p class="eyebrow">If this scaled</p>
       <h2>Beyond one user: who else has this problem</h2>
-      <p>Tina is one user, so the pilot can't prove a market. These are the segments Ria would test next, and how she would rank the next features if the tool served them.</p>
+      <p>Tina is one user, so the pilot can't prove a market. These are the segments I would test next, and how I would rank the next features if the tool served them.</p>
     </div>
     <div class="tbl">
       <table>
@@ -425,13 +425,13 @@ table.spec{min-width:0}
         </tbody>
       </table>
     </div>
-    <p class="tbl-note">Reach = users out of a 100-trustee pilot who would use it each quarter. Impact on a 0.25–3 scale. Effort in person-weeks with Claude Code. Score = Reach × Impact × Confidence ÷ Effort. These are planning estimates, not research. Ria's first step would be 10 interviews across the first three segments to test them, starting with accountants, because one accountant can bring many trustees.</p>
+    <p class="tbl-note">Reach = users out of a 100-trustee pilot who would use it each quarter. Impact on a 0.25–3 scale. Effort in person-weeks with Claude Code. Score = Reach × Impact × Confidence ÷ Effort. These are planning estimates, not research. My first step would be 10 interviews across the first three segments to test them, starting with accountants, because one accountant can bring many trustees.</p>
   </section>
 
   <section class="next">
     <p class="eyebrow">What's next</p>
     <h2>The pilot decides</h2>
-    <p class="prose">The north star is the share of expenses where Tina's card is paid off within 5 days of the bank's funds arriving. The target is 4 of 5 in the pilot. On March 31, 2027 Ria will review the results against that and the stop rule, and decide whether to scale, iterate, pivot or kill.</p>
+    <p class="prose">The north star is the share of expenses where Tina's card is paid off within 5 days of the bank's funds arriving. The target is 4 of 5 in the pilot. On March 31, 2027 I will review the results against that and the stop rule, and decide whether to scale, iterate, pivot or kill.</p>
   </section>
 
   <section class="byline-end">
@@ -439,7 +439,7 @@ table.spec{min-width:0}
   </section>
 
   <footer>
-    <p>Names, amounts and screens on this page are sample data, to protect the family's privacy. Tina is a pseudonym for the user, who is also the PM. Built with Claude (coach and design partner) and Claude Code (engineer), directed by Ria Stone.</p>
+    <p>Names, amounts and screens on this page are sample data, to protect the family's privacy. Tina is a pseudonym for the user, who is also me. I built it with Claude as coach and design partner and Claude Code as engineer, directing both.</p>
   </footer>
 
 </main>
