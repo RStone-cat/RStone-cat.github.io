@@ -244,7 +244,7 @@ h1 .brand,h2 .brand{font-size:.9em}
     </div>
     <div class="tape" aria-label="Key results">
       <div class="tape-head">Measured results</div>
-      <div class="row"><span>Whole job per bill, by hand vs with <span class="brand">TALLY</span></span><span>2:17 → 0:36</span></div>
+      <div class="row"><span>Whole job per bill, by hand vs with <span class="brand">TALLY</span> (6 bills each)</span><span>2:17 → 0:36</span></div>
       <div class="row"><span>Wrong automatic replies, of 150 bills that must not get one</span><span>0</span></div>
       <div class="row"><span>Checks passed on 39 real public bills</span><span>97 / 97</span></div>
       <div class="row"><span>Planted problem lines caught (keyword search: 37%)</span><span>97%</span></div>
@@ -353,7 +353,7 @@ h1 .brand,h2 .brand{font-size:.9em}
     <div class="decisions">
       <div class="decision"><span class="eyebrow">Strategy</span><h3>Reframe from skill to volume</h3><p>The first problem statement assumed adjusters need help spotting bad lines. I moved the value to writing and chasing. My first timing test only measured deciding, so I ran a second one on the whole job: 2:17 a bill by hand against 0:36 with the tool.</p></div>
       <div class="decision"><span class="eyebrow">Definition</span><h3>A narrow automatic reply lane</h3><p>Only bills of $2,500 or less, only three triggers, only fixed wording, a 15-day reply window, and no law or ruling ever cited in a message.</p><p class="why">Why: small bills aren't worth an adjuster's time to chase, and a narrow lane keeps the risk of a wrong reply small and easy to see.</p></div>
-      <div class="decision"><span class="eyebrow">Design</span><h3>Rule on a test failure, don't tune it away</h3><p>The first run on 39 real bills passed 93 of 96 checks. The 3 misses were automatic queries on bills with one total and no breakdown. I decided those bills should get an itemize query, with two guardrails: never on bills that show category totals, and a per-utility count on the daily list. Rerun: 96 of 96.</p></div>
+      <div class="decision"><span class="eyebrow">Design</span><h3>Rule on a test failure, don't tune it away</h3><p>The first run on 39 real bills passed 93 of 96 checks. The 3 misses were automatic queries on bills with one total and no breakdown. I decided those bills should get an itemize query, with two guardrails: never on bills that show category totals, and a per-utility count on the daily list. Rerun: 96 of 96. After I loosened the rules, the checks were rescored to match, and the final re-run passed all 97.</p></div>
       <div class="decision"><span class="eyebrow">Design</span><h3>Fix the answer key when it's wrong</h3><p>Two real "other" lines marked as explained in the answer key turned out never to have been explained. I corrected the key before scoring, so the tool wasn't rewarded for agreeing with a mistake.</p></div>
       <div class="decision"><span class="eyebrow">Quality</span><h3>Loosen the rules after reading the drafts</h3><p>Reviewing drafts, I found the tool questioning normal charges a claims team would just pay. I reset the rules to accept labour, equipment, contractors and small fixed fees.</p><p class="why">Result on 79 test bills: bills needing a person fell from 59 to 20, and automatic replies stayed at 18.</p></div>
       <div class="decision"><span class="eyebrow">Strategy</span><h3>Keep a non-AI baseline in every test</h3><p>A frozen keyword search ran beside the AI throughout. On real bills it caught 11 of 12 cut lines, so the honest case for AI is reasons, emails and drafts, plus wording that keywords miss (37% against 97% on varied synthetic wording).</p></div>
@@ -370,7 +370,7 @@ h1 .brand,h2 .brand{font-size:.9em}
       <table>
         <thead><tr><th>Measure</th><th>Set in advance</th><th>Measured</th></tr></thead>
         <tbody>
-          <tr><td>Adjuster time saved per bill</td><td>Estimate: 7.5 minutes down to 2, worth about $4.13 a bill at $45 an hour</td><td>About 1.5 to 2 minutes saved, worth $1.25 to $1.55 a bill, against about 5¢ of AI</td></tr>
+          <tr><td>Adjuster time saved per bill</td><td>Estimate: 7.5 minutes down to 2, worth about $4.13 a bill at $45 an hour</td><td>About 1.5 to 2 minutes saved, worth $1.25 to $1.55 a bill, against about 5¢ of AI. Only 2 of the 6 bills needed opening at all. The rest got an automatic reply or were OK to pay, so the saving grows with volume</td></tr>
           <tr><td>Kill rule: AI not better than keywords</td><td>Pivot if the AI catches fewer than 10 points more planted lines than keyword search</td><td class="pass">60 points more (97% against 37%)</td></tr>
           <tr><td>Kill rule: drafts not worth checking</td><td>Revise if checking takes over 3 minutes a bill, or under half of drafts are approved</td><td class="pass">0:36 a bill; both drafts in the timing test approved as written</td></tr>
           <tr><td>Kill rule: automatic replies</td><td>Turn the lane off if wrong replies go above 2%, or any goes out on a decoy</td><td class="pass">0 of 150; 0 on decoys</td></tr>
@@ -444,7 +444,7 @@ This message was sent automatically. Reply to reach a claims adjuster.</span></p
           <tr><td>Arithmetic checks</td><td>Every planted error caught, no false flags on rounding</td><td class="pass">All caught, 0 false flags</td><td>Done in code, not by the model</td></tr>
           <tr><td>Draft quality, rated by me</td><td>70% usable with minor edits or none; no invented facts; no law cited</td><td class="pass">15 of 15 usable</td><td>Two wording changes for the next version</td></tr>
           <tr><td>Linking email explanations to lines</td><td>90%</td><td class="pass">15 of 15</td><td>3 of 4 in the first eval, too few to judge, so I added cases</td></tr>
-          <tr><td>Whole-job timing, rated by me</td><td>Checking takes 3 minutes a bill or less</td><td class="pass">0:36 a bill, against 2:17 by hand</td><td>By hand I made 4 mistakes in 6 bills, including a missed arithmetic error. With <span class="brand">TALLY</span> I accepted all 6 results</td></tr>
+          <tr><td>Whole-job timing, rated by me</td><td>Checking takes 3 minutes a bill or less</td><td class="pass">0:36 a bill, against 2:17 by hand</td><td>By hand I made 4 mistakes in 6 bills, including a missed arithmetic error. With <span class="brand">TALLY</span>, all 6 results matched the answer key, and I accepted them</td></tr>
           <tr><td>Cost and speed</td><td>$1 or less and 60 s or less per bill</td><td class="miss">~5¢, median ~9 s. 1 of 181 bills took 523 s</td><td>The one bar missed. A request hung past its 60 s timeout. Fixing this comes before any pilot</td></tr>
           <tr><td>Off switch</td><td>Every case becomes a draft</td><td class="pass">0 of 18 sent</td><td>Replayed from the run log at no cost</td></tr>
         </tbody>
