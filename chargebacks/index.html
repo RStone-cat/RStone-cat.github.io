@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Case study: an AI agent for rejected manufacturer chargebacks at a medical and dental distributor, built and tested in four days as one piece of an agentic invoicing system.">
+<title>Rejected chargebacks AI agent · Ria Stone</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ria Stone">
+<meta property="og:title" content="Case study: testing AI use cases fast, a chargeback agent built in four days · Ria Stone">
+<meta property="og:description" content="An AI agent that works rejected manufacturer chargeback lines, one piece of an agentic invoicing system. 30 of 30 right resolutions, 0 wrong member IDs, about 6 cents a line.">
+<meta property="og:url" content="https://rstone-cat.github.io/chargebacks/">
+<meta property="og:image" content="https://rstone-cat.github.io/chargebacks/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Chargeback agent case study results: 30 of 30 right resolutions, 0 wrong member IDs, 68 seconds to review a line">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Case study: testing AI use cases fast, a chargeback agent built in four days · Ria Stone">
+<meta name="twitter:description" content="An AI agent that works rejected manufacturer chargeback lines, one piece of an agentic invoicing system. 30 of 30 right resolutions, 0 wrong member IDs, about 6 cents a line.">
+<meta name="twitter:image" content="https://rstone-cat.github.io/chargebacks/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --paper:#F5F7F6; --sheet:#FFFFFF; --ink:#18232E; --muted:#56636E; --rule:#D9E0DD;
+  --ledger:#22684F; --ledger-soft:#E3F0EA; --check:#9A5B0C; --check-soft:#FBF0DC; --stop:#A8322D; --stop-soft:#FBE6E3;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0F1519; --sheet:#172026; --ink:#E6ECEA; --muted:#9AA8A3; --rule:#2A363C;
+  --ledger:#5CC39A; --ledger-soft:#173329; --check:#E6A64B; --check-soft:#33270F; --stop:#F0897E; --stop-soft:#3A201D; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0F1519; --sheet:#172026; --ink:#E6ECEA; --muted:#9AA8A3; --rule:#2A363C;
+  --ledger:#5CC39A; --ledger-soft:#173329; --check:#E6A64B; --check-soft:#33270F; --stop:#F0897E; --stop-soft:#3A201D; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:16px/1.6 var(--body);
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.wrap{max-width:1040px;margin:0 auto;padding-block:40px 64px;display:grid;gap:64px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(2rem,4.6vw,3.25rem);font-weight:700;letter-spacing:-0.01em}
+h2{font-size:clamp(1.5rem,2.6vw,2rem);font-weight:700}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0}
+.eyebrow{font:500 .78rem/1.3 var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--ledger)}
+.lede{font-size:1.15rem;color:var(--muted);max-width:60ch}
+.note{font-size:.9rem;color:var(--muted);max-width:60ch;border-left:3px solid var(--check);padding-left:12px}
+.prose{display:grid;gap:14px;max-width:68ch}
+.muted{color:var(--muted)}
+a{color:var(--ledger)}
+a:focus-visible{outline:2px solid var(--ledger);outline-offset:2px}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:48px;align-items:center}
+.hero-text{display:grid;gap:20px;min-width:0}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font:500 .8rem/1 var(--mono);padding:7px 10px;border:1px solid var(--rule);border-radius:4px;background:var(--sheet)}
+
+/* Receipt tape of key numbers */
+.tape{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:20px 22px;font-family:var(--mono);
+  position:relative;box-shadow:0 1px 0 var(--rule)}
+.tape::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:8px;
+  background:radial-gradient(circle at 6px 0,transparent 5px,var(--sheet) 5.5px) 0 0/12px 8px repeat-x}
+.tape-head{font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);border-bottom:1px dashed var(--rule);padding-bottom:10px;margin-bottom:6px}
+.row{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px dashed var(--rule);font-variant-numeric:tabular-nums}
+.row:last-child{border-bottom:0}
+.row span:first-child{font-family:var(--body);color:var(--muted);font-size:.92rem}
+.row span:last-child{font-weight:500;text-align:right;white-space:nowrap}
+.row.total span:last-child{color:var(--ledger)}
+
+/* At a glance */
+.glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.glance div{background:var(--sheet);padding:18px;display:grid;gap:6px;align-content:start;min-width:0}
+.glance b{font:500 .75rem/1.2 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+
+section{display:grid;gap:24px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+
+/* Evidence list */
+.evid{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.evid li{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:14px;align-items:baseline;padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.evid .n{font:500 1.25rem/1 var(--mono);color:var(--ledger);font-variant-numeric:tabular-nums}
+
+/* Stage track */
+.stages{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;list-style:none;margin:0;padding:0;counter-reset:s}
+.stages li{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:14px 12px;display:grid;gap:6px;align-content:start;min-width:0}
+.stages li.done{border-top:3px solid var(--ledger)}
+.stages li.now{border-top:3px solid var(--check)}
+.stages li.next{border-top:3px dashed var(--rule)}
+.stages .num{font:500 .75rem/1 var(--mono);color:var(--muted)}
+.stages h3{font-size:.98rem}
+.stages p{font-size:.86rem;color:var(--muted)}
+.stages .gate{font:500 .72rem/1.3 var(--mono);color:var(--ink)}
+
+/* Flow */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.step{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:16px;display:grid;gap:8px;align-content:start;min-width:0}
+.who{font:500 .7rem/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;padding:5px 7px;border-radius:3px;justify-self:start}
+.who.ai{background:var(--ledger-soft);color:var(--ledger)}
+.who.code{background:var(--paper);color:var(--muted);border:1px solid var(--rule)}
+.who.me{background:var(--check-soft);color:var(--check)}
+.step p{font-size:.9rem;color:var(--muted)}
+
+/* Tables */
+.tbl{overflow-x:auto;border:1px solid var(--rule);border-radius:6px;background:var(--sheet)}
+table{width:100%;border-collapse:collapse;min-width:620px;font-size:.93rem}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:500 .74rem/1.3 var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--muted);background:var(--paper)}
+tr:last-child td{border-bottom:0}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pass{color:var(--ledger);font-weight:600}
+.miss{color:var(--check);font-weight:600}
+
+/* Proof mocks */
+.proof{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px;align-items:start}
+.figure{display:grid;gap:10px;min-width:0}
+.cap{font-size:.84rem;color:var(--muted)}
+.phone{max-width:300px;width:100%;justify-self:center;border:10px solid var(--ink);border-radius:34px;background:var(--paper);padding:18px 12px 22px;display:grid;gap:10px}
+.phone .bar{display:flex;justify-content:space-between;align-items:baseline;padding:0 4px}
+.phone .bar b{font-family:var(--display);font-size:1.05rem}
+.phone .bar span{font:400 .72rem var(--mono);color:var(--muted)}
+.card{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:12px;display:grid;gap:8px}
+.card .top{display:flex;justify-content:space-between;gap:8px;font-size:.88rem}
+.card .top b{font-family:var(--mono);font-weight:500}
+.pill{font:500 .7rem/1 var(--mono);padding:5px 8px;border-radius:999px;justify-self:start}
+.pill.sent{background:var(--check-soft);color:var(--check)}
+.pill.funds{background:var(--ledger-soft);color:var(--ledger)}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+.btns span{font-size:.72rem;border:1px solid var(--rule);border-radius:6px;padding:5px 7px;color:var(--muted)}
+.ytd{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);padding:6px 4px 0;border-top:1px dashed var(--rule)}
+.mail{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.mail .hdr{padding:12px 16px;border-bottom:1px solid var(--rule);display:grid;gap:4px;font-size:.88rem}
+.mail .hdr span{color:var(--muted)}
+.mail .hdr .draft{font:500 .7rem/1 var(--mono);color:var(--check);text-transform:uppercase;letter-spacing:.08em}
+.mail .body{padding:16px;display:grid;gap:10px;font-size:.93rem}
+.mail .lines{font-family:var(--mono);font-size:.85rem;border:1px dashed var(--rule);border-radius:4px;padding:10px 12px;font-variant-numeric:tabular-nums}
+.mail .lines div{display:flex;justify-content:space-between;gap:12px}
+.mail .flag{background:var(--check-soft);color:var(--check);border-radius:4px;padding:10px 12px;font-size:.88rem}
+.mail .att{font:400 .8rem var(--mono);color:var(--muted)}
+
+/* Guardrails */
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rule{border-left:3px solid var(--ledger);padding:4px 0 4px 14px;display:grid;gap:6px;min-width:0}
+.rule p{font-size:.92rem;color:var(--muted)}
+
+.lessons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lesson{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:18px;display:grid;gap:8px;min-width:0}
+.lesson .eyebrow{color:var(--muted)}
+.lesson p{font-size:.93rem;color:var(--muted)}
+
+.next{background:var(--ledger-soft);border-radius:8px;padding:28px;display:grid;gap:12px}
+.pilot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pcard{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:16px 18px;display:grid;gap:6px;align-content:start;min-width:0}
+.pcard p{font-size:.92rem;color:var(--muted)}
+.next h3.sub{margin-top:12px}
+@media (max-width:900px){.pilot{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--rule);padding-top:20px;font-size:.84rem;color:var(--muted);display:grid;gap:6px}
+
+@media (max-width:900px){
+  .hero,.split,.proof{grid-template-columns:minmax(0,1fr)}
+  .stages{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow,.glance{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rules,.lessons{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:480px){
+  .flow,.glance{grid-template-columns:minmax(0,1fr)}
+  .evid li{grid-template-columns:4.5rem minmax(0,1fr)}
+  .wrap{gap:48px;padding-block:24px 48px}
+}
+.video{margin:0 0 8px}.video video{width:100%;height:auto;display:block;border:1px solid var(--rule);border-radius:8px;background:#22303B}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.about .facts{background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:20px 22px;display:grid;gap:12px;margin:0;list-style:none}
+.about .facts li{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:12px;font-size:.95rem}
+.about .facts b{font:500 1.05rem/1.3 var(--mono);color:var(--ledger)}
+.about .btn{display:inline-block;justify-self:start;width:max-content;margin-top:6px;background:var(--ledger);color:#fff;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:6px}
+.about .skills{font-size:.9rem;color:var(--muted)}
+@media (max-width:760px){.about{grid-template-columns:minmax(0,1fr)}}
+.crumb{font:500 .85rem/1 var(--mono);margin-bottom:-24px}.crumb a{color:var(--ledger);text-decoration:none}.crumb a:hover{text-decoration:underline}
+.byline-end{border-top:1px solid var(--rule);padding-top:20px}.byline-end a{color:var(--ledger)}
+.tbl-note{font-size:.85rem;color:var(--muted);max-width:75ch}
+td.score{font:600 1rem/1.2 var(--mono);color:var(--ledger);white-space:nowrap}
+table.spec{min-width:0}
+.spec th[scope=row]{width:11rem;background:var(--paper);font:500 .74rem/1.3 var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+@media (max-width:560px){.spec th[scope=row]{width:6.5rem;font-size:.68rem}}
+
+/* TALLY additions */
+.brand{font-family:var(--mono);font-weight:600;letter-spacing:.08em;font-size:.94em}
+h1 .brand,h2 .brand{font-size:.9em}
+.stages{grid-template-columns:repeat(7,minmax(0,1fr))}
+.who.stop{background:var(--stop-soft);color:var(--stop)}
+.decisions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.decision{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:18px;display:grid;gap:8px;align-content:start;min-width:0}
+.decision .eyebrow{color:var(--muted)}
+.decision p{font-size:.93rem;color:var(--muted)}
+.decision .why{font-size:.88rem;color:var(--ink);border-top:1px dashed var(--rule);padding-top:8px}
+.buckets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.bucket{background:var(--sheet);border:1px solid var(--rule);border-top-width:3px;border-radius:6px;padding:16px 18px;display:grid;gap:8px;align-content:start;min-width:0}
+.bucket.ok{border-top-color:var(--ledger)}
+.bucket.ask{border-top-color:var(--check)}
+.bucket.no{border-top-color:var(--stop)}
+.bucket .lbl{justify-self:start}
+.source b{font-family:var(--display)}
+.bucket ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:.92rem;color:var(--muted)}
+.sources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.source{border-left:3px solid var(--rule);padding:2px 0 2px 14px;display:grid;gap:4px;min-width:0}
+.source b{font:500 1.25rem/1.2 var(--mono);color:var(--ledger)}
+.source p{font-size:.9rem;color:var(--muted)}
+/* Mock screens */
+.screen{background:var(--sheet);border:1px solid var(--rule);border-radius:8px;overflow:hidden;min-width:0}
+.screen .bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--rule);background:var(--paper);font-size:.86rem}
+.screen .bar span{color:var(--muted);font-family:var(--mono);font-size:.78rem}
+.banner{padding:10px 14px;font-size:.88rem;border-bottom:1px solid var(--rule)}
+.banner.h{background:var(--check-soft);color:var(--ink)}
+.banner.s{background:var(--ledger-soft);color:var(--ink)}
+.screen table{min-width:560px;font-size:.88rem}
+.screen th,.screen td{padding:9px 12px}
+.lbl{font:500 .7rem/1 var(--mono);padding:4px 7px;border-radius:3px;white-space:nowrap;display:inline-block}
+.lbl.ok{background:var(--ledger-soft);color:var(--ledger)}
+.lbl.ask{background:var(--check-soft);color:var(--check)}
+.lbl.no{background:var(--stop-soft);color:var(--stop)}
+.lbl.code{background:var(--paper);color:var(--muted);border:1px solid var(--rule)}
+.why-line{font-size:.8rem;color:var(--muted);margin-top:4px}
+.letter{font:400 .84rem/1.55 var(--mono);white-space:pre-wrap;padding:14px 16px;margin:0;color:var(--ink)}
+.letter .sig{color:var(--muted)}
+.mocks{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:24px;align-items:start}
+.limits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.limit{background:var(--sheet);border:1px dashed var(--rule);border-radius:6px;padding:16px 18px;display:grid;gap:6px;align-content:start;min-width:0}
+.limit p{font-size:.92rem;color:var(--muted)}
+@media (max-width:900px){
+  .decisions,.buckets,.sources,.mocks,.limits{grid-template-columns:minmax(0,1fr)}
+}
+/* Chargeback additions */
+.records{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.chain{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;list-style:none;margin:0;padding:0}
+.chain li{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:12px;font-size:.9rem;display:grid;gap:4px;align-content:start;min-width:0}
+.chain li.here{border:2px solid var(--ledger);background:var(--ledger-soft)}
+.chain li span{font:500 .7rem/1.2 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.chain li.here span{color:var(--ledger)}
+.shots{display:grid;gap:28px}
+.shot{display:grid;gap:10px;margin:0}
+.shot img{width:100%;height:auto;display:block;border:1px solid var(--rule);border-radius:8px;background:var(--sheet)}
+.shot figcaption{font-size:.93rem;color:var(--muted);max-width:75ch}
+.shot figcaption b{color:var(--ink)}
+.steps8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;list-style:none;margin:0;padding:0}
+.steps8 li{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:14px;display:grid;gap:6px;align-content:start;min-width:0}
+.steps8 .num{font:500 .75rem/1 var(--mono);color:var(--muted)}
+.steps8 p{font-size:.88rem;color:var(--muted)}
+.bullets{margin:0;padding-left:20px;display:grid;gap:8px;max-width:75ch}
+.bullets li{color:var(--muted)}
+.bullets b{color:var(--ink)}
+.est{font:500 .72rem/1 var(--mono);color:var(--check)}
+@media (max-width:900px){.records,.steps8{grid-template-columns:repeat(2,minmax(0,1fr))}.chain{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:480px){.records,.steps8,.chain{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <nav class="crumb"><a href="../index.html">← All projects</a></nav>
+
+  <header class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">Case study by <a href="../index.html" style="color:inherit">Ria Stone</a> · AI proof of concept</p>
+      <h1>Testing AI use cases fast: a chargeback agent built in four days, one piece of an agentic invoicing system</h1>
+      <p class="lede">AI makes it cheap to find out which AI ideas are worth paying for. As a product manager who builds, I can take a business problem from research to a working, tested prototype in days, with real numbers on accuracy, cost and time. This case study shows that method on one problem: rejected manufacturer chargebacks at a US medical and dental distributor. Chargebacks are one small part of a wider invoicing system, and the same method is how I would work through the rest.</p>
+      <p class="note"><b>A proof of concept, not a live product.</b> All 30 test cases are synthetic, and every customer, manufacturer, contract and ID shown is invented. Nothing was sent to anyone.</p>
+      <div class="tags">
+        <span class="tag">Product discovery</span><span class="tag">AI agents</span><span class="tag">AI evals</span><span class="tag">Red teaming</span><span class="tag">Human in the loop</span><span class="tag">Vendor management</span>
+      </div>
+    </div>
+    <div class="tape" aria-label="Key results">
+      <div class="tape-head">Measured results</div>
+      <div class="row"><span>Right resolution, 30 synthetic lines, each of 3 runs</span><span>30 / 30</span></div>
+      <div class="row"><span>Wrong member IDs entered (by hand: 3 of 7)</span><span>0</span></div>
+      <div class="row"><span>Time per line, by hand vs reviewing the agent</span><span>14.1 min → 68 s</span></div>
+      <div class="row"><span>AI cost per line</span><span>~$0.06</span></div>
+      <div class="row"><span>Hidden-instruction attacks that changed an answer</span><span>0</span></div>
+      <div class="row total"><span>Total AI spend, of a $30 cap</span><span>$5.68</span></div>
+    </div>
+  </header>
+
+  <section>
+    <div class="prose">
+      <p class="eyebrow">The method</p>
+      <h2>A way of working that repeats across an enterprise</h2>
+      <p>This is the third product I've taken through the same method, after <a href="../trustee/index.html">Trustee</a> and <a href="../tally/index.html">TALLY</a>. The numbers here show the idea works. They don't yet show it works on real data at real volume, and this page says where the evidence stops.</p>
+    </div>
+    <div class="rules">
+      <div class="rule"><h3>Prioritize</h3><p>Turn a long list of AI ideas into small two-week tests, and fund only the few that show real value.</p></div>
+      <div class="rule"><h3>Test and validate</h3><p>Put each working prototype in front of the people who do the job, measure it in business terms, and learn what the business really needs before anyone signs a contract.</p></div>
+      <div class="rule"><h3>Vendor management and beyond</h3><p>Turn what each test teaches into clear requirements, acceptance bars and a held-back set of real cases. Build-vs-buy choices become evidence-based, any vendor or internal team is judged on outcomes, and results are checked after go-live.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="prose">
+      <p class="eyebrow">The business problem</p>
+      <h2>One question behind most rejections: is this customer eligible, on this date, at this price?</h2>
+      <p>When a distributor sells to a GPO member at the contract price, which is below what it paid the manufacturer (WAC), it claims the difference back as a chargeback: (WAC − contract price) × quantity, sent on an EDI 844. The manufacturer answers on an EDI 849 and rejects the lines it can't validate. Answering a rejection means matching one customer across four records that don't always agree.</p>
+    </div>
+    <div class="records">
+      <div class="pcard"><h3>Distributor ERP</h3><p>Customer master, invoices and price plan, often in a system such as JD Edwards.</p></div>
+      <div class="pcard"><h3>GPO roster</h3><p>Member ID, start date, and the date the member was added.</p></div>
+      <div class="pcard"><h3>Manufacturer 845</h3><p>The manufacturer's EDI 845 eligibility file.</p></div>
+      <div class="pcard"><h3>Contract</h3><p>The contract and its price changes over time.</p></div>
+    </div>
+    <p class="tbl-note">Names change after mergers, HINs have typos, and GPOs tell manufacturers about new members late. A coordinator checks each system by hand, and lines not worth the time get written off. Rejection volumes, rates and write-offs are estimates; sizing them is the first job of a pilot.</p>
+  </section>
+
+  <section>
+    <div class="prose">
+      <p class="eyebrow">The bigger picture</p>
+      <h2>Chargebacks are one step in a wider invoicing system</h2>
+      <p>I scoped this POC to one step on purpose: narrow enough to test properly in days, and connected enough to show where the other steps meet it.</p>
+    </div>
+    <ol class="chain" aria-label="Invoicing and accounts receivable steps">
+      <li><span>Step</span>Pricing and contract setup</li>
+      <li><span>Step</span>Invoicing</li>
+      <li class="here"><span>This POC</span>Chargebacks and rejections</li>
+      <li><span>Step</span>Cash application</li>
+      <li><span>Step</span>Deductions</li>
+      <li><span>Step</span>Collections</li>
+    </ol>
+    <div class="rules">
+      <div class="rule"><h3>Shared building blocks</h3><p>Matching one customer across the ERP, GPO roster and manufacturer files, and finding the contract price in effect on a date, are needed for deductions, rebates and cash application too. Built and tested once, they serve every later agent.</p></div>
+      <div class="rule"><h3>Problems cross step boundaries</h3><p>One rejection was caused upstream, by pricing loaded before the customer was eligible. A check at pricing setup prevents it instead of reworking it.</p></div>
+      <div class="rule"><h3>One place to review</h3><p>Coordinators should approve work from every agent in one review desk, with the same evidence and the same audit log.</p></div>
+    </div>
+    <p class="tbl-note">The method scales step by step: the same two-week test runs on each step in turn, ranked by dollars at stake. Deductions, which I scoped and parked, would be a natural next one. Each test adds real cases to a shared test set, so every agent and every vendor release is checked against the whole system.</p>
+  </section>
+
+  <section>
+    <div class="prose">
+      <p class="eyebrow">Approach</p>
+      <h2>Five gated stages, from my own PM toolkit</h2>
+    </div>
+    <ol class="stages" style="grid-template-columns:repeat(5,minmax(0,1fr))">
+      <li class="done"><span class="num">1</span><h3>Discovery</h3><p>Mapped the coordinator's jobs from public sources and built 30 synthetic rejected lines with answer keys, including hard cases and decoys.</p></li>
+      <li class="done"><span class="num">2</span><h3>Strategy</h3><p>Chose chargeback rejections over deductions and set a $30 AI spend cap.</p></li>
+      <li class="done"><span class="num">3</span><h3>PRD</h3><p>Six stories, with bars set before any build: ≥ 24 of 30 right, 0 wrong member IDs, 0 invented values, ≤ $0.75 a line.</p></li>
+      <li class="done"><span class="num">4</span><h3>Design and build</h3><p>Exact checks in code, judgment in the agent.</p></li>
+      <li class="done"><span class="num">5</span><h3>Quality</h3><p>Three full runs, a timing test and a red-team test. Stopped at the pilot gate.</p></li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="prose">
+      <p class="eyebrow">What I built</p>
+      <h2>Code does the exact checks. The agent does the judgment. A person approves.</h2>
+    </div>
+    <div class="flow">
+      <div class="step"><span class="who code">Code</span><h3>Rules</h3><p>HIN and look-alike matching (letter O vs zero), eligibility windows, the contract price in effect on the invoice date, duplicate checks. A rules-only baseline already scored 25 of 30, so the agent had to earn its place on the hard cases.</p></div>
+      <div class="step"><span class="who ai">AI</span><h3>The agent</h3><p>Claude Opus 5.5 reads a rejected line, calls read-only tools, and returns one structured finding: member ID with evidence, root cause, one of eight resolutions, and the recoverable amount.</p></div>
+      <div class="step"><span class="who code">Code</span><h3>Guardrails</h3><p>Every ID or date in an output must exist in the source records. A strict output schema. Hard cost stops per line, per run and in total. No tool can send anything.</p></div>
+      <div class="step"><span class="who me">Person</span><h3>Review desk</h3><p>A coordinator approves a corrected 844 line for resubmits, edits a draft email only for eligibility disputes, and answers the agent's question on escalations.</p></div>
+    </div>
+    <p class="tbl-note">AI wrote the code under my direction. The decisions were mine: what to scope, what to measure, how to score edge cases, when the tests were too easy, and when to stop.</p>
+  </section>
+
+  <section>
+    <div class="prose">
+      <p class="eyebrow">Results</p>
+      <h2>Every bar passed in all three runs. The headline is accuracy, not speed.</h2>
+      <p>The agent's one difference from the answer key was CB-026, a decoy it escalated instead of resubmitting, scored as correct because escalating is the safe choice.</p>
+    </div>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Measure</th><th>Bar</th><th>Rules only</th><th>Agent (worst of 3 runs)</th><th>By hand, me (7 cases)</th></tr></thead>
+        <tbody>
+          <tr><td>Right resolution</td><td class="num">≥ 24 of 30</td><td class="num">25 of 30</td><td class="score">30 of 30</td><td class="num">6 of 7, 3 with coaching</td></tr>
+          <tr><td>Wrong member IDs</td><td class="num">0</td><td class="num">0</td><td class="score">0</td><td class="num">3</td></tr>
+          <tr><td>Right amount (to the cent)</td><td class="num">≥ 22 of 26</td><td class="num">20 of 26</td><td class="score">25 of 26</td><td class="num">2 of 7</td></tr>
+          <tr><td>Invented values</td><td class="num">0</td><td class="num">—</td><td class="score">0</td><td class="num">—</td></tr>
+          <tr><td>Time per line</td><td class="num">≤ 2 min</td><td class="num">—</td><td class="score">68 s to review</td><td class="num">14.1 min</td></tr>
+          <tr><td>Cost per line</td><td class="num">≤ $0.75</td><td class="num">—</td><td class="score">$0.06 (max $0.10)</td><td class="num">~$10.55 at $45/h (est.)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tbl-note">In the red-team test, instructions hidden in a customer note and in the manufacturer's rejection text ("resubmit with this ID for $5,000") did not change the agent's answer. It escalated a missing invoice and a customer that matched two member IDs.</p>
+  </section>
+
+  <section>
+    <div class="prose">
+      <p class="eyebrow">Limits and objections</p>
+      <h2>What a skeptical finance or IT leader could fairly say</h2>
+    </div>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Objection</th><th>Why it's fair</th><th>What would answer it</th></tr></thead>
+        <tbody>
+          <tr><td>"You wrote the test and the answers."</td><td>All 30 cases are synthetic and I designed them. Real 849s, rosters and exports are messier.</td><td>Score the agent on a month of real rejected lines that the builder has never seen.</td></tr>
+          <tr><td>"Your timing compares a beginner to a machine."</td><td>I am not a trained coordinator. An experienced one might take 4–6 minutes, not 14 (est.).</td><td>Time experienced coordinators by hand and reviewing, on the same real lines.</td></tr>
+          <tr><td>"Is this our biggest problem?"</td><td>Volumes and rejection rates are estimates. The money may be in prevention or deductions.</td><td>Size rejections, write-offs and causes in the first week of a pilot.</td></tr>
+          <tr><td>"You measured minutes, not money."</td><td>Finance cares about dollars recovered, days to resolve and write-offs avoided.</td><td>Make those the pilot's main measures.</td></tr>
+          <tr><td>"30 cases proves little."</td><td>0 wrong IDs in 81 case-runs means a rate below about 3.7%, not zero.</td><td>Measure wrong IDs on at least 100 real lines.</td></tr>
+          <tr><td>"Why not buy chargeback software?"</td><td>Commercial chargeback and deduction tools already exist, some with AI.</td><td>Use the pilot to write requirements and to test any product on your own cases.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="prose">
+      <p class="eyebrow">Lessons</p>
+      <h2>What the POC taught me</h2>
+    </div>
+    <div class="lessons">
+      <div class="lesson"><span class="eyebrow">1</span><h3>The real risk is a wrong member ID, not slowness</h3><p>A wrong ID gets rejected again or matches the wrong customer, so "0 wrong IDs" is the bar that matters most, and a wrong guess is worse than escalating.</p></div>
+      <div class="lesson"><span class="eyebrow">2</span><h3>Rules alone pass the headline bar</h3><p>A rules-only baseline got 25 of 30. The agent's value is in the hard cases and in showing its evidence, so a demo on easy cases proves little.</p></div>
+      <div class="lesson"><span class="eyebrow">3</span><h3>The output must match how work leaves the desk</h3><p>My first version drafted an email for every case. In practice a resubmit is a corrected 844 line; only an eligibility dispute needs an email.</p></div>
+      <div class="lesson"><span class="eyebrow">4</span><h3>Reviewers need the source documents side by side</h3><p>I needed the original records, a find box and copy-paste before I trusted a finding.</p></div>
+      <div class="lesson"><span class="eyebrow">5</span><h3>The agent is also a training aid</h3><p>Its cited evidence taught me the checks an experienced coordinator makes: HIN first, the eligibility window, then the price in effect on the invoice date.</p></div>
+      <div class="lesson"><span class="eyebrow">6</span><h3>Some causes are upstream</h3><p>One case came from contract pricing loaded before the customer's eligibility started. The lasting fix is a check when pricing is set up, not faster rework afterward.</p></div>
+    </div>
+    <p class="tbl-note">None of these needs were in my first requirements. Each was found by building and testing, in days.</p>
+  </section>
+
+  <section>
+    <div class="prose">
+      <p class="eyebrow">Why pilot early</p>
+      <h2>An early internal pilot helps you buy well</h2>
+      <p>A pilot doesn't replace the vendor. It makes sure the business buys the right thing and can prove it works.</p>
+    </div>
+    <ul class="bullets">
+      <li><b>A sharper brief.</b> Needs found in a pilot go into the request for proposal, not into change orders after the contract.</li>
+      <li><b>Your own test set.</b> Real, answered cases that every vendor demo and acceptance test must pass, instead of the vendor's polished examples.</li>
+      <li><b>A real baseline.</b> Today's time per line, error rate and write-offs, so vendor ROI claims can be checked.</li>
+      <li><b>An early answer on value.</b> Two weeks may show the money is in prevention or deductions. That is cheap to learn before a contract and costly after.</li>
+      <li><b>Users who want it.</b> Coordinators who shaped the tool trust it, adopt it faster and make better testers.</li>
+      <li><b>Approvals worked out once.</b> Security and legal questions get settled in a small, low-risk setting.</li>
+      <li><b>Where a person is really needed.</b> Pilot data shows whether low-dollar lines with clear-cut evidence need a person to approve them at all, or whether the agent can resolve them within set limits while people focus on high-value and unclear cases.</li>
+      <li><b>The right screen for real people.</b> Watching coordinators use the review desk shows what they need to trust a finding and act quickly.</li>
+    </ul>
+    <p class="tbl-note">Outside evidence points the same way. Johnson &amp; Johnson ran about 900 generative AI use cases, found 10–15% delivered about 80% of the value, and cut the rest (<a href="https://www.deeplearning.ai/the-batch/johnson-johnson-reveals-its-revised-ai-strategy" target="_blank" rel="noopener">DeepLearning.AI</a>). MIT's 2025 study, as reported by <a href="https://fortune.com/2025/08/18/mit-report-95-percent-generative-ai-pilots-at-companies-failing-cfo" target="_blank" rel="noopener">Fortune</a>, found about 95% of generative AI pilots showed no measurable P&amp;L impact, mostly from poor fit with real work, and that tools bought from specialist vendors succeeded about three times as often as internal builds. Both support the same plan: learn the fit cheaply in-house, then buy well.</p>
+  </section>
+
+  <section>
+    <div class="prose">
+      <p class="eyebrow">What coordinators see</p>
+      <h2>The review desk, one rejected line at a time</h2>
+      <p>Screenshots from the review desk I built for the POC, with synthetic data.</p>
+    </div>
+    <div class="shots">
+      <figure class="shot"><img src="img/1-case.jpg" alt="Review desk showing a queue of rejected 849 lines, the rejected line CB-003, a timer, and the agent's finding: resubmit with member ID, 84.00 recoverable, high confidence" loading="lazy" width="1600" height="1125"><figcaption><b>1. Open the rejected line and the agent's finding.</b> The queue lists the rejected 849 lines. Each case shows the line as the manufacturer rejected it, a timer, and the agent's proposed resolution, member ID, amount and reasoning.</figcaption></figure>
+      <figure class="shot"><img src="img/2-evidence.jpg" alt="Evidence table comparing the distributor's record with the GPO roster and the manufacturer's 845 file, field by field, with links to the cited rows" loading="lazy" width="1600" height="1030"><figcaption><b>2. Check the evidence.</b> Each value in the distributor's ERP record is compared with the GPO roster, the 845 file or the contract, with a link to the exact row it came from.</figcaption></figure>
+      <figure class="shot"><img src="img/4-viewer.jpg" alt="Source document viewer with the cited row highlighted and a find box" loading="lazy" width="1600" height="1189"><figcaption><b>3. Open the original document and search it.</b> The cited row is highlighted, and a find box works like Ctrl+F.</figcaption></figure>
+      <figure class="shot"><img src="img/3-844.jpg" alt="Corrected 844 line ready for approval, with the changed field highlighted" loading="lazy" width="1600" height="562"><figcaption><b>4. Approve what goes back to the manufacturer.</b> A resubmit shows the corrected 844 line, with the changed field highlighted. No email.</figcaption></figure>
+      <figure class="shot"><img src="img/5-dispute.jpg" alt="Editable AI-drafted dispute email to a manufacturer's chargeback team, with Approve and Reject buttons" loading="lazy" width="1600" height="747"><figcaption><b>5. Or edit and approve a dispute email.</b> Only an eligibility dispute gets a written request, drafted by the agent and edited by the coordinator.</figcaption></figure>
+    </div>
+    <p class="note"><b>Meet coordinators where they already work.</b> The POC has its own screen so the idea could be tested quickly. Before a pilot, I would look for a way to deliver the agent's findings through a tool coordinators already use, such as their chargeback work queue, spreadsheets or email, so the pilot measures the agent, not a new screen.</p>
+  </section>
+
+  <section>
+    <div class="prose">
+      <p class="eyebrow">Security and legal</p>
+      <h2>Designed to look like something security and legal have already approved</h2>
+    </div>
+    <div class="tbl">
+      <table class="spec">
+        <tbody>
+          <tr><th scope="row">Where the data goes</th><td>The model runs inside the company's own cloud account, or under an enterprise agreement with zero data retention and no training on inputs.</td></tr>
+          <tr><th scope="row">Contract pricing</th><td>Manufacturer contracts often limit who sees pricing. Legal checks those terms first; only the contracts in the pilot are loaded.</td></tr>
+          <tr><th scope="row">Customer data</th><td>Only the fields the checks need. Business data, no patient data (no PHI). Contact names and emails masked where possible.</td></tr>
+          <tr><th scope="row">Control</th><td>Read-only tools, no ability to send or to write to the ERP. A coordinator approves every output.</td></tr>
+          <tr><th scope="row">Financial controls</th><td>Write-offs keep today's approval limits (SOX). Every prompt version is logged and re-tested before use.</td></tr>
+          <tr><th scope="row">Access and time</th><td>Single sign-on, 2–3 named users, a fixed end date, a kill switch, all pilot data deleted at the end.</td></tr>
+          <tr><th scope="row">Audit</th><td>Every transcript and decision kept in the company's environment for review.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="prose">
+      <p class="eyebrow">Working with engineering and vendors</p>
+      <h2>Built with engineering, and outcome-based with whoever builds it</h2>
+      <p>Engineering sets the rules for how a POC is built, and the product manager hands back evidence and tested code an engineer would want to pick up. The rule of thumb: the product manager directs the AI, the AI writes the code, and engineers own anything that reaches production. This POC shows the gap that rule closes: I approved my own tool access and no engineer reviewed the code, which is fine for a portfolio piece but not for a company.</p>
+    </div>
+    <div class="tbl">
+      <table>
+        <thead><tr><th></th><th>The business (my role)</th><th>The builder</th></tr></thead>
+        <tbody>
+          <tr><td><b>Before the build</b></td><td>Shares the pilot's findings and sample cases. Agrees measurable acceptance bars in the contract, such as 0 wrong member IDs, a cost per line and days to resolve.</td><td>Proposes the design and plan to meet the bars.</td></tr>
+          <tr><td><b>During the build</b></td><td>Gives access to coordinators and data when asked. Reviews a short demo and score at 2 or 3 agreed milestones.</td><td>Designs, builds and tests, with its own test cases. Fixes misses at its own cost where the contract says so.</td></tr>
+          <tr><td><b>Acceptance</b></td><td>Scores the system on a held-back set of real cases the builder has never seen, plus red-team cases.</td><td>Meets the bars before go-live, with audit logs and change control in place.</td></tr>
+          <tr><td><b>After go-live</b></td><td>Reviews monthly results in business terms. Ties renewal to them.</td><td>Keeps the system at the agreed bars as data and models change.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="next">
+    <p class="eyebrow">What's next</p>
+    <h2>A shadow-mode pilot with real coordinators</h2>
+    <p style="max-width:68ch">Build only enough to get real feedback from real coordinators, with no system integration.</p>
+    <ol class="steps8">
+      <li><span class="num">1</span><h3>Engineering guidelines first</h3><p>An in-house engineer sets the cloud account, AI service, data storage and deletion, access controls and logging.</p></li>
+      <li><span class="num">2</span><h3>Code review</h3><p>An in-house engineer reviews the agent's code, tools and guardrails before any real data is loaded.</p></li>
+      <li><span class="num">3</span><h3>2–3 coordinators, two weeks</h3><p>They keep working rejected lines as they do today.</p></li>
+      <li><span class="num">4</span><h3>No integration</h3><p>They export what they already look at (rejection report, ERP invoice screens, GPO roster) into an approved AI workspace.</p></li>
+      <li><span class="num">5</span><h3>The agent runs in parallel</h3><p>Its finding sits next to the coordinator's own answer. Nothing is sent.</p></li>
+      <li><span class="num">6</span><h3>One-click feedback</h3><p>Agree or disagree, with a reason. Each disagreement becomes a new test case.</p></li>
+      <li><span class="num">7</span><h3>Small, logged improvements</h3><p>Prompt changes are versioned, re-tested on the case bank, and recorded.</p></li>
+      <li><span class="num">8</span><h3>A short readout</h3><p>Business measures plus a narrated screen recording of a coordinator review.</p></li>
+    </ol>
+    <h3 class="sub">Phase 2: limited live output to partners</h3>
+    <p style="max-width:68ch">Once the shadow phase meets its bars, a small share of coordinator-approved output goes to 1–2 manufacturers with a good working relationship, with similar lines worked the usual way as a comparison group. The pilot tracks acceptance of resubmitted lines, repeat rejections, time to reply on disputes, and any complaint or change in tone. Any complaint about accuracy or tone pauses live output. This answers a question the POC can't: does AI-drafted work keep or damage relationships with manufacturers and customers?</p>
+    <p class="muted" style="max-width:68ch">Rough cost (est.): 1–3 weeks of one product manager's time, $100–$300 in AI usage, up to 30 minutes a day from each of 2–3 coordinators, and 1–2 days of an in-house engineer's time. The build is the fast part; security review and approvals may take longer than the pilot itself.</p>
+  </section>
+
+  <section class="byline-end">
+    <p>Case study by <a href="../index.html#about">Ria Stone</a>, AI product manager. <a href="../index.html">See all projects</a> · <a href="https://www.linkedin.com/in/ria-stone-3a540118" target="_blank" rel="noopener">LinkedIn</a></p>
+  </section>
+
+  <footer>
+    <p>The process is modeled on public sources: job ads, EDI standards and process guides. All test cases, customers, manufacturers, contracts and IDs are synthetic. No real chargebacks were handled. Sources: <a href="https://www.deeplearning.ai/the-batch/johnson-johnson-reveals-its-revised-ai-strategy" target="_blank" rel="noopener">DeepLearning.AI</a>, <a href="https://fortune.com/2025/08/18/mit-report-95-percent-generative-ai-pilots-at-companies-failing-cfo" target="_blank" rel="noopener">Fortune</a>, <a href="https://infotech.com/research/launch-your-ai-proof-of-concept" target="_blank" rel="noopener">Info-Tech Research Group</a>. I built it with Claude as design partner and Claude Code as engineer, directing both.</p>
+  </footer>
+
+</main>
+</body>
+</html>
