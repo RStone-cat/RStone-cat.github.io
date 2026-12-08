@@ -282,6 +282,20 @@ h1 .brand,h2 .brand{font-size:.9em}
 
   <section>
     <div class="prose">
+      <p class="eyebrow">My role</p>
+      <h2>Between the business, your AI team and the vendor who builds it</h2>
+      <p>A vendor builds the production system. My job is to make sure they build the right thing and can prove it works. This proof of concept is how I do the first part.</p>
+    </div>
+    <div class="flow" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+      <div class="step"><span class="who me">Before the contract</span><h3>Learn the problem by building</h3><p>A two-week POC and shadow pilot with real coordinators gives a sharper brief, a baseline, a set of real answered cases, and an early answer on value.</p></div>
+      <div class="step"><span class="who me">During the build</span><h3>Set outcomes, not tasks</h3><p>Agree measurable acceptance bars, give the vendor access to coordinators and data, and check a short demo and score at 2 or 3 milestones.</p></div>
+      <div class="step"><span class="who me">Acceptance</span><h3>Test on cases they've never seen</h3><p>Score the system on held-back real cases and red-team cases before go-live, with security and responsible-AI needs written in as requirements.</p></div>
+      <div class="step"><span class="who me">After go-live</span><h3>Keep it honest</h3><p>Review monthly results in business terms, tie renewal to them, and run every vendor release against the shared test set.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="prose">
       <p class="eyebrow">The method</p>
       <h2>A way of working that repeats across an enterprise</h2>
       <p>This is the third product I've taken through the same method, after <a href="../trustee/index.html">Trustee</a> and <a href="../tally/index.html">TALLY</a>. The numbers here show the idea works. They don't yet show it works on real data at real volume, and this page says where the evidence stops.</p>
@@ -490,10 +504,11 @@ h1 .brand,h2 .brand{font-size:.9em}
           <tr><th scope="row">Where the data goes</th><td>The model runs inside the company's own cloud account, or under an enterprise agreement with zero data retention and no training on inputs.</td></tr>
           <tr><th scope="row">Contract pricing</th><td>Manufacturer contracts often limit who sees pricing. Legal checks those terms first; only the contracts in the pilot are loaded.</td></tr>
           <tr><th scope="row">Customer data</th><td>Only the fields the checks need. Business data, no patient data (no PHI). Contact names and emails masked where possible.</td></tr>
-          <tr><th scope="row">Control</th><td>Read-only tools, no ability to send or to write to the ERP. A coordinator approves every output.</td></tr>
+          <tr><th scope="row">Control</th><td>Read-only tools, no ability to send or to write to the ERP. A coordinator approves every output. In shadow mode nothing goes out; in the live phase only approved output does.</td></tr>
           <tr><th scope="row">Financial controls</th><td>Write-offs keep today's approval limits (SOX). Every prompt version is logged and re-tested before use.</td></tr>
           <tr><th scope="row">Access and time</th><td>Single sign-on, 2–3 named users, a fixed end date, a kill switch, all pilot data deleted at the end.</td></tr>
           <tr><th scope="row">Audit</th><td>Every transcript and decision kept in the company's environment for review.</td></tr>
+          <tr><th scope="row">Evidence</th><td>The POC's red-team results, guardrails and a one-page risk assessment.</td></tr>
         </tbody>
       </table>
     </div>
@@ -501,9 +516,9 @@ h1 .brand,h2 .brand{font-size:.9em}
 
   <section>
     <div class="prose">
-      <p class="eyebrow">Working with engineering and vendors</p>
-      <h2>Built with engineering, and outcome-based with whoever builds it</h2>
-      <p>Engineering sets the rules for how a POC is built, and the product manager hands back evidence and tested code an engineer would want to pick up. The rule of thumb: the product manager directs the AI, the AI writes the code, and engineers own anything that reaches production. This POC shows the gap that rule closes: I approved my own tool access and no engineer reviewed the code, which is fine for a portfolio piece but not for a company.</p>
+      <p class="eyebrow">Working with the vendor</p>
+      <h2>The business sets the outcomes. The builder owns how to reach them and carries the delivery risk.</h2>
+      <p>In-house engineers set the guidelines for any POC and review its code before a pilot; engineers and the vendor own anything that reaches production. With the vendor, I manage to outcomes, not tasks.</p>
     </div>
     <div class="tbl">
       <table>
@@ -516,6 +531,13 @@ h1 .brand,h2 .brand{font-size:.9em}
         </tbody>
       </table>
     </div>
+    <h3>Questions I would hold any builder to</h3>
+    <ul class="bullets">
+      <li>Test on the hard cases, and count wrong member IDs separately from wrong resolutions.</li>
+      <li>Show the evidence behind each finding next to the original 844 and 849 lines.</li>
+      <li>Produce corrected 844 lines and dispute drafts that a coordinator approves. Nothing is sent automatically, except low-dollar lines the pilot shows are safe, within agreed limits.</li>
+      <li>Report cost and time per line, and what happens when a system is down or data is missing.</li>
+    </ul>
   </section>
 
   <section class="next">
@@ -532,8 +554,9 @@ h1 .brand,h2 .brand{font-size:.9em}
       <li><span class="num">7</span><h3>Small, logged improvements</h3><p>Prompt changes are versioned, re-tested on the case bank, and recorded.</p></li>
       <li><span class="num">8</span><h3>A short readout</h3><p>Business measures plus a narrated screen recording of a coordinator review.</p></li>
     </ol>
+    <p style="max-width:68ch"><b>What the pilot measures,</b> which later become the vendor's acceptance bars: dollars recovered, days to resolve, write-offs avoided, wrong member IDs on at least 100 real lines, and review time per line.</p>
     <h3 class="sub">Phase 2: limited live output to partners</h3>
-    <p style="max-width:68ch">Once the shadow phase meets its bars, a small share of coordinator-approved output goes to 1–2 manufacturers with a good working relationship, with similar lines worked the usual way as a comparison group. The pilot tracks acceptance of resubmitted lines, repeat rejections, time to reply on disputes, and any complaint or change in tone. Any complaint about accuracy or tone pauses live output. This answers a question the POC can't: does AI-drafted work keep or damage relationships with manufacturers and customers?</p>
+    <p style="max-width:68ch">Once the shadow phase meets its bars, a small share of coordinator-approved output goes to 1–2 manufacturers with a good working relationship, with similar lines worked the usual way as a comparison group. The pilot tracks acceptance of resubmitted lines, repeat rejections, time to reply on disputes, and any complaint or change in tone. Any complaint about accuracy or tone pauses live output. Messages to customers and GPOs are added only after the manufacturer results look good. Legal decides whether and how partners are told AI drafted the work; I would recommend telling the key contact at each manufacturer up front. This answers a question the POC can't: does AI-drafted work keep or damage relationships with manufacturers and customers?</p>
     <p class="muted" style="max-width:68ch">Rough cost (est.): 1–3 weeks of one product manager's time, $100–$300 in AI usage, up to 30 minutes a day from each of 2–3 coordinators, and 1–2 days of an in-house engineer's time. The build is the fast part; security review and approvals may take longer than the pilot itself.</p>
   </section>
 
